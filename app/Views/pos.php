@@ -1,9 +1,16 @@
 <?php
 /** @var array<int, array<string, mixed>> $customers */
+/** @var array<int, array<string, mixed>> $categories */
 /** @var array<int, array<string, mixed>> $distributors */
 /** @var array<string, mixed> $store */
 /** @var array<string, mixed>|null $shift */
 $symbol = $store['currency_symbol'] ?? '₦';
+$currency = strtoupper((string) ($store['currency'] ?? 'NGN'));
+$quickChips = match (true) {
+    in_array($currency, ['NGN', 'KES'], true) => [500, 1000, 5000],
+    in_array($currency, ['GHS', 'ZAR', 'INR'], true) => [50, 100, 500],
+    default => [10, 20, 50],
+};
 ?>
 <div id="posApp" class="pos-wrap">
     <div class="pos-mobile-nav" id="posMobileNav">
@@ -22,6 +29,14 @@ $symbol = $store['currency_symbol'] ?? '₦';
             <span class="pos-count muted" id="posCount" aria-live="polite"></span>
             <button type="button" class="btn btn-sm pos-barcode" id="posBarcodeBtn" aria-label="Scan barcode" title="Scan with phone camera or barcode reader">📷 Scan</button>
         </div>
+        <?php if (!empty($categories)): ?>
+        <div class="pos-categories" id="posCategories" role="group" aria-label="Filter by category">
+            <button type="button" class="pos-cat-pill active" data-category-id="0">All</button>
+            <?php foreach ($categories as $cat): ?>
+                <button type="button" class="pos-cat-pill" data-category-id="<?= (int) $cat['id'] ?>"><?= e($cat['name']) ?></button>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
         <div class="pos-favourites" id="posFavourites" aria-label="Favourite products"></div>
         <div class="products-grid" id="posGrid"></div>
         <div class="empty" id="posEmpty" style="display:none;" role="status">No products match your search.</div>
@@ -31,8 +46,12 @@ $symbol = $store['currency_symbol'] ?? '₦';
     <aside class="pos-cart-pane pos-pane-hidden" id="posCartPane">
         <div class="cart-head">
             <h2>Current Sale</h2>
-            <button type="button" class="btn btn-sm" id="clearCartBtn">Clear</button>
+            <div class="cart-head-actions">
+                <button type="button" class="btn btn-sm" id="holdCartBtn" title="Park current cart to resume later">Hold</button>
+                <button type="button" class="btn btn-sm" id="clearCartBtn">Clear</button>
+            </div>
         </div>
+        <div id="heldCartsBar" class="held-carts-bar" style="display:none;" aria-live="polite"></div>
 
         <div class="pos-cart-scroll">
             <div class="cart-items" id="cartItems">
@@ -52,7 +71,9 @@ $symbol = $store['currency_symbol'] ?? '₦';
                     <select id="posCustomer">
                         <option value="">Walk-in Customer</option>
                         <?php foreach ($customers as $cust): ?>
-                            <option value="<?= (int) $cust['id'] ?>" data-credit-limit="<?= e((string) ($cust['credit_limit'] ?? 0)) ?>"><?= e($cust['name']) ?></option>
+                            <option value="<?= (int) $cust['id'] ?>"
+                                    data-credit-limit="<?= e((string) ($cust['credit_limit'] ?? 0)) ?>"
+                                    data-outstanding="<?= e((string) ($cust['outstanding'] ?? 0)) ?>"><?= e($cust['name']) ?></option>
                         <?php endforeach; ?>
                     </select>
                     <small class="hint" id="creditHint">Credit sales require a customer with available credit.</small>
@@ -101,9 +122,9 @@ $symbol = $store['currency_symbol'] ?? '₦';
                     <input type="number" id="amountPaid" step="0.01" min="0" placeholder="Amount paid">
                     <div class="quick-cash-row" id="quickCashRow">
                         <button type="button" class="quick-cash-chip" data-cash="exact">Exact</button>
-                        <button type="button" class="quick-cash-chip" data-cash="500">+500</button>
-                        <button type="button" class="quick-cash-chip" data-cash="1000">+1,000</button>
-                        <button type="button" class="quick-cash-chip" data-cash="5000">+5,000</button>
+                        <?php foreach ($quickChips as $chip): ?>
+                            <button type="button" class="quick-cash-chip" data-cash="<?= (int) $chip ?>">+<?= number_format($chip) ?></button>
+                        <?php endforeach; ?>
                     </div>
                 </div>
                 <label class="checkbox-label">

@@ -16,8 +16,7 @@ $old = [];
 
 $isInstalled = is_installed();
 $hasValidSession = App\Core\Auth::id() !== null;
-$forceReinstall = (isset($_GET['reinstall']) && $_GET['reinstall'] === '1')
-    || (isset($_POST['reinstall']) && $_POST['reinstall'] === '1');
+$isAdminSession = false;
 
 // Test current database connection if config exists
 $dbReady = false;
@@ -35,9 +34,26 @@ if ($isInstalled) {
         );
         $dbReady = true;
         $currentStore = App\Core\Database::fetch('SELECT * FROM stores WHERE is_default = 1 LIMIT 1');
+        $isAdminSession = $hasValidSession && App\Core\Auth::isAdmin();
     } catch (\Throwable $e) {
         $dbError = $e->getMessage();
     }
+}
+
+$isLocked = $isInstalled && $dbReady && !$isAdminSession;
+$forceReinstall = !$isLocked && (
+    (isset($_GET['reinstall']) && $_GET['reinstall'] === '1')
+    || (isset($_POST['reinstall']) && $_POST['reinstall'] === '1')
+);
+
+if ($isLocked && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    if (($_GET['action'] ?? '') === 'test') {
+        App\Core\Response::json([
+            'success' => false,
+            'message' => 'Installer is locked. Sign in as an administrator to test or reconfigure the database.',
+        ], 403);
+    }
+    App\Core\Response::abort(403, 'Installer is locked. Sign in as an administrator to reconfigure.');
 }
 
 // System Requirements Check
@@ -66,6 +82,10 @@ $reqs = [
 
 // AJAX: test the database connection without installing.
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_GET['action'] ?? '') === 'test') {
+    if (!App\Core\Csrf::verify(App\Core\Request::capture())) {
+        App\Core\Response::json(['success' => false, 'message' => 'Session expired. Reload the page and try again.'], 403);
+    }
+
     $host = trim((string) ($_POST['db_host'] ?? '127.0.0.1'));
     $port = trim((string) ($_POST['db_port'] ?? '3306'));
     $database = trim((string) ($_POST['db_database'] ?? ''));
@@ -107,6 +127,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_GET['action'] ?? '') 
 
 // Full install submission
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_GET['action'] ?? '') !== 'test') {
+    if (!App\Core\Csrf::verify(App\Core\Request::capture())) {
+        App\Core\Response::abort(403, 'Session expired. Please reload the page and try again.');
+    }
+
     $input = $_POST;
     $old = $input;
 
@@ -285,16 +309,17 @@ $appName = (string) config('app.name', 'JIMS');
         <?php if ($isInstalled && $dbReady && !$forceReinstall): ?>
             <!-- Already Installed Status Screen -->
             <div class="installer-installed-box">
-                <div style="margin-bottom: 1.25rem;">
-                    <span class="badge badge-success" style="font-size: 0.95rem; padding: 0.4rem 0.85rem;">
+                <div class="installer-status-badge-wrap">
+                    <span class="badge badge-success installer-status-badge">
                         &#10003; Application Installed &amp; Ready
                     </span>
                 </div>
 
+                <?php if ($isAdminSession): ?>
                 <div class="installer-installed-details">
                     <dl>
                         <dt>System Status:</dt>
-                        <dd><span style="color: #15803d; font-weight: 700;">Online &amp; Operational</span></dd>
+                        <dd><span class="text-success-strong">Online &amp; Operational</span></dd>
                         <dt>Database:</dt>
                         <dd><?= e((string) config('db.database')) ?> (<?= e((string) config('db.host')) ?>:<?= e((string) config('db.port')) ?>)</dd>
                         <dt>Active Store:</dt>
@@ -304,16 +329,31 @@ $appName = (string) config('app.name', 'JIMS');
                     </dl>
                 </div>
 
-                <div class="btn-row" style="justify-content: center; gap: 0.75rem; margin-top: 1.5rem;">
-                    <a href="<?= e(url('/dashboard')) ?>" class="btn btn-primary btn-lg" style="flex: 1; justify-content: center;">Open Dashboard</a>
-                    <a href="<?= e(url('/login')) ?>" class="btn btn-lg" style="flex: 1; justify-content: center;">Go to Login</a>
+                <div class="btn-row installer-installed-actions">
+                    <a href="<?= e(url('/dashboard')) ?>" class="btn btn-primary btn-lg">Open Dashboard</a>
+                    <a href="<?= e(url('/login')) ?>" class="btn btn-lg">Go to Login</a>
                 </div>
 
-                <div style="margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1.25rem; text-align: center;">
+                <div class="installer-reinstall-wrap">
                     <a href="<?= e(url('install.php?reinstall=1')) ?>" class="btn btn-warning btn-sm" onclick="return confirm('Re-running the installer allows you to reconfigure database settings or update credentials. Continue?');">
                         Reinstall or Reconfigure Database
                     </a>
                 </div>
+                <?php else: ?>
+                <p class="muted installer-locked-note">
+                    This instance is already configured. Sign in as an administrator to manage settings or reconfigure the installation.
+                </p>
+
+                <?php if (isset($_GET['reinstall']) && $_GET['reinstall'] === '1'): ?>
+                <div class="flash flash-warning installer-mb" role="alert">
+                    <span>Installer reconfiguration is locked for guests. Sign in as an administrator first.</span>
+                </div>
+                <?php endif; ?>
+
+                <div class="btn-row installer-installed-actions">
+                    <a href="<?= e(url('/login')) ?>" class="btn btn-primary btn-lg">Go to Login</a>
+                </div>
+                <?php endif; ?>
             </div>
 
         <?php else: ?>
@@ -513,6 +553,7 @@ $appName = (string) config('app.name', 'JIMS');
             testResult.innerHTML = '<div class="flash flash-warning" style="margin-bottom: 1rem;"><span>Connecting to MySQL server...</span></div>';
 
             var data = new FormData();
+            data.append('_token', <?= json_encode(csrf_token()) ?>);
             data.append('db_host', document.getElementById('db_host').value);
             data.append('db_port', document.getElementById('db_port').value);
             data.append('db_database', document.getElementById('db_database').value);

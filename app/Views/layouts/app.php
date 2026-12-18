@@ -22,6 +22,7 @@ $posLayout = !empty($posLayout);
         window.APP_BASE = <?= json_encode(url('/')) ?>;
         window.APP_CSRF = <?= json_encode(csrf_token()) ?>;
         window.APP_SYMBOL = <?= json_encode($symbol) ?>;
+        window.APP_CURRENCY = <?= json_encode($store['currency'] ?? 'NGN') ?>;
     </script>
 </head>
 <body class="<?= $posLayout ? 'pos-page' : ($user === null ? 'auth-page' : '') ?>">
@@ -47,6 +48,14 @@ $posLayout = !empty($posLayout);
 
         <?php if (!$posLayout): ?>
             <?= partial('partials.nav') ?>
+        <?php else: ?>
+            <nav class="pos-topbar-links" aria-label="POS quick navigation">
+                <?php if (in_array(auth_role(), ['admin', 'manager'], true)): ?>
+                    <a href="<?= e(url('/dashboard')) ?>" class="btn btn-sm">&larr; Dashboard</a>
+                <?php endif; ?>
+                <a href="<?= e(url('/sales')) ?>" class="btn btn-sm">Sales</a>
+                <a href="<?= e(url('/shifts')) ?>" class="btn btn-sm">Cash Shift</a>
+            </nav>
         <?php endif; ?>
 
         <div class="user-menu">

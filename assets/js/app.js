@@ -286,8 +286,14 @@
         var posBarcodeBtn = document.getElementById('posBarcodeBtn');
         var creditDetailEl = document.getElementById('creditDetail');
         var modal = document.getElementById('receiptModal');
+        var categoriesEl = document.getElementById('posCategories');
+        var holdCartBtn = document.getElementById('holdCartBtn');
+        var heldCartsBar = document.getElementById('heldCartsBar');
+        var selectedCategoryId = 0;
         var FAV_KEY = 'jims_pos_favourites';
+        var HELD_KEY = 'jims_pos_held';
         var favourites = loadFavourites();
+        var heldCarts = loadHeldCarts();
         var splitMode = false;
 
         function normalizeProduct(p) {
@@ -302,6 +308,96 @@
                 expiry_date: p.expiry_date || null,
                 active: parseInt(p.is_active, 10) || 0
             };
+        }
+
+        function loadHeldCarts() {
+            try {
+                var raw = JSON.parse(window.localStorage.getItem(HELD_KEY) || '[]');
+                return Array.isArray(raw) ? raw.slice(0, 10) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveHeldCarts() {
+            try { window.localStorage.setItem(HELD_KEY, JSON.stringify(heldCarts)); } catch (e) { /* ignore */ }
+        }
+
+        function renderHeldCarts() {
+            if (!heldCartsBar) { return; }
+            if (heldCarts.length === 0) {
+                heldCartsBar.innerHTML = '';
+                heldCartsBar.style.display = 'none';
+                return;
+            }
+            heldCartsBar.style.display = 'flex';
+            heldCartsBar.innerHTML = heldCarts.map(function (entry, idx) {
+                var count = (entry.items || []).reduce(function (s, i) { return s + (parseInt(i.qty, 10) || 0); }, 0);
+                var label = entry.customerName ? escapeHtml(entry.customerName) : ('Hold #' + (idx + 1));
+                return '<div class="held-cart-chip">'
+                    + '<button type="button" class="held-cart-resume" data-hold-resume="' + idx + '" title="Resume parked sale">'
+                    + label + ' (' + count + ')'
+                    + '</button>'
+                    + '<button type="button" class="held-cart-drop" data-hold-drop="' + idx + '" aria-label="Discard held sale">&times;</button>'
+                    + '</div>';
+            }).join('');
+        }
+
+        function holdCurrentCart() {
+            if (cart.length === 0) {
+                showToast('Add items to the cart before holding a sale.', 'info');
+                return;
+            }
+            var customerName = '';
+            if (customerEl && customerEl.value) {
+                var opt = customerEl.options[customerEl.selectedIndex];
+                customerName = opt ? opt.textContent.trim() : '';
+            }
+            heldCarts.unshift({
+                items: cart.map(function (i) { return Object.assign({}, i); }),
+                customerId: customerEl ? customerEl.value : '',
+                customerName: customerName,
+                discountType: discountTypeEl ? discountTypeEl.value : 'none',
+                discountValue: discountValueEl ? discountValueEl.value : '0'
+            });
+            heldCarts = heldCarts.slice(0, 10);
+            saveHeldCarts();
+            resetSaleForm();
+            renderHeldCarts();
+            showToast('Sale parked. You can resume it anytime.', 'info');
+        }
+
+        function resumeHeldCart(idx) {
+            var entry = heldCarts[idx];
+            if (!entry) { return; }
+            if (cart.length > 0) {
+                askConfirm('Replace current cart with the parked sale?', function () {
+                    applyHeldCart(idx);
+                });
+                return;
+            }
+            applyHeldCart(idx);
+        }
+
+        function applyHeldCart(idx) {
+            var entry = heldCarts[idx];
+            if (!entry) { return; }
+            heldCarts.splice(idx, 1);
+            saveHeldCarts();
+            cart = (entry.items || []).map(function (i) {
+                var p = productMap[i.id];
+                var maxQty = p ? stockOf(p) : (parseInt(i.qty, 10) || 1);
+                var qty = Math.min(Math.max(1, parseInt(i.qty, 10) || 1), Math.max(1, maxQty));
+                return Object.assign({}, i, { qty: qty });
+            });
+            if (customerEl) {
+                customerEl.value = entry.customerId || '';
+                updateCustomerCreditInfo();
+            }
+            if (discountTypeEl) { discountTypeEl.value = entry.discountType || 'none'; }
+            if (discountValueEl) { discountValueEl.value = entry.discountValue || '0'; }
+            renderHeldCarts();
+            renderCart();
         }
 
         function loadFavourites() {
@@ -391,7 +487,12 @@
             var term = (searchInput ? searchInput.value : '').trim();
             loadingProducts = true;
 
-            return fetch(BASE + 'pos/products?page=' + page + '&search=' + encodeURIComponent(term), {
+            var url = BASE + 'pos/products?page=' + page + '&search=' + encodeURIComponent(term);
+            if (selectedCategoryId > 0) {
+                url += '&category_id=' + encodeURIComponent(selectedCategoryId);
+            }
+
+            return fetch(url, {
                 headers: { 'Accept': 'application/json' }
             })
                 .then(function (res) {
@@ -507,20 +608,39 @@
             renderCart();
         }
 
+        function setQty(id, qty) {
+            var item = cart.find(function (i) { return i.id === id; });
+            if (!item) { return; }
+            var parsed = parseInt(qty, 10);
+            if (isNaN(parsed) || parsed <= 0) {
+                cart = cart.filter(function (i) { return i.id !== id; });
+            } else {
+                var p = productMap[id];
+                var max = p ? stockOf(p) : parsed;
+                item.qty = Math.min(parsed, Math.max(1, max));
+                if (p && parsed > max) {
+                    showToast('Only ' + max + ' in stock for ' + p.name + '.', 'error');
+                }
+            }
+            renderCart();
+        }
+
         function renderCart() {
             if (cart.length === 0) {
                 cartItemsEl.innerHTML = '<div class="empty-cart">No items in cart</div>';
             } else {
                 cartItemsEl.innerHTML = cart.map(function (item) {
+                    var p = productMap[item.id];
+                    var maxAttr = p ? ' max="' + Math.max(1, stockOf(p)) + '"' : '';
                     return '<div class="cart-item">'
                         + '<div class="cart-item-info">'
                         + '<div class="cart-item-name">' + escapeHtml(item.name) + '</div>'
                         + '<div class="cart-item-price">' + money(item.price) + ' x ' + item.qty + '</div>'
                         + '</div>'
                         + '<div class="cart-item-qty">'
-                        + '<button type="button" class="qty-btn" data-act="dec" data-id="' + item.id + '">-</button>'
-                        + '<span>' + item.qty + '</span>'
-                        + '<button type="button" class="qty-btn" data-act="inc" data-id="' + item.id + '">+</button>'
+                        + '<button type="button" class="qty-btn" data-act="dec" data-id="' + item.id + '" aria-label="Decrease quantity">-</button>'
+                        + '<input type="number" class="qty-input" min="1"' + maxAttr + ' step="1" value="' + item.qty + '" data-act="set" data-id="' + item.id + '" aria-label="Quantity for ' + escapeHtml(item.name) + '">'
+                        + '<button type="button" class="qty-btn" data-act="inc" data-id="' + item.id + '" aria-label="Increase quantity">+</button>'
                         + '</div>'
                         + '<div class="cart-item-line">' + money(item.price * item.qty) + '</div>'
                         + '<button type="button" class="cart-item-remove" data-act="del" data-id="' + item.id + '" title="Remove">&times;</button>'
@@ -581,9 +701,18 @@
             return !!(customerEl && customerEl.value);
         }
 
+        function customerCreditInfo() {
+            var opt = customerEl ? customerEl.options[customerEl.selectedIndex] : null;
+            var limit = opt ? (parseFloat(opt.getAttribute('data-credit-limit')) || 0) : 0;
+            var outstanding = opt ? (parseFloat(opt.getAttribute('data-outstanding')) || 0) : 0;
+            var available = Math.max(0, round2(limit - outstanding));
+            return { limit: limit, outstanding: outstanding, available: available };
+        }
+
         function paymentState() {
             var total = cartTotal();
             var method = paymentMethodEl.value;
+            var credit = customerCreditInfo();
             var state = {
                 total: total,
                 paid: 0,
@@ -591,6 +720,9 @@
                 change: 0,
                 payments: [],
                 method: method,
+                creditLimit: credit.limit,
+                creditAvailable: credit.available,
+                creditExceeded: false,
                 valid: false
             };
 
@@ -604,7 +736,8 @@
                 state.change = round2(Math.max(0, state.paid - total));
                 state.due = round2(Math.max(0, total - state.paid));
                 state.method = 'split';
-                state.valid = state.payments.length > 0 && (state.due <= 0 || hasCustomer());
+                state.creditExceeded = state.due > 0.001 && hasCustomer() && state.due > credit.available + 0.001;
+                state.valid = state.payments.length > 0 && (state.due <= 0.001 || (hasCustomer() && !state.creditExceeded));
                 return state;
             }
 
@@ -612,12 +745,8 @@
                 state.paid = round2(Math.max(0, parseFloat(amountPaidEl.value) || 0));
                 state.due = round2(Math.max(0, total - state.paid));
                 state.method = total - state.paid > 0 ? 'credit' : 'cash';
-                var opt = customerEl ? customerEl.options[customerEl.selectedIndex] : null;
-                var limit = opt ? (parseFloat(opt.getAttribute('data-credit-limit')) || 0) : 0;
-                var creditExceeded = limit > 0 && state.due > limit + 0.001;
-                state.creditExceeded = creditExceeded;
-                state.creditLimit = limit;
-                state.valid = hasCustomer() && !creditExceeded && state.paid <= total + 0.001;
+                state.creditExceeded = state.due > 0.001 && state.due > credit.available + 0.001;
+                state.valid = hasCustomer() && !state.creditExceeded && state.paid <= total + 0.001;
                 return state;
             }
 
@@ -682,7 +811,7 @@
 
             if (!state.valid) {
                 if (state.creditExceeded) {
-                    showToast('Sale exceeds customer credit limit of ' + money(state.creditLimit) + ' (Balance due: ' + money(state.due) + ').', 'error');
+                    showToast('Sale exceeds available credit of ' + money(state.creditAvailable) + ' (Balance due: ' + money(state.due) + ').', 'error');
                 } else {
                     showToast(state.due > 0 && !hasCustomer()
                         ? 'Select a customer to sell the remaining balance on credit.'
@@ -981,11 +1110,16 @@
         if (paymentMethodEl) { paymentMethodEl.addEventListener('change', checkPayment); }
         function updateCustomerCreditInfo() {
             if (!customerEl || !creditDetailEl) { return; }
-            var opt = customerEl.options[customerEl.selectedIndex];
-            var limit = opt ? (parseFloat(opt.getAttribute('data-credit-limit')) || 0) : 0;
-            if (limit > 0) {
+            if (!customerEl.value) {
+                creditDetailEl.style.display = 'none';
+                return;
+            }
+            var info = customerCreditInfo();
+            if (info.limit > 0 || info.outstanding > 0) {
                 creditDetailEl.style.display = 'block';
-                creditDetailEl.textContent = 'Available credit limit: ' + money(limit);
+                creditDetailEl.textContent = 'Limit: ' + money(info.limit)
+                    + ' | Used: ' + money(info.outstanding)
+                    + ' | Available: ' + money(info.available);
             } else {
                 creditDetailEl.style.display = 'none';
             }
@@ -1014,6 +1148,36 @@
         }
         if (addSplitBtn) {
             addSplitBtn.addEventListener('click', function () { addSplitRow('cash', ''); });
+        }
+        if (categoriesEl) {
+            categoriesEl.addEventListener('click', function (e) {
+                var pill = e.target.closest('[data-category-id]');
+                if (!pill) { return; }
+                selectedCategoryId = parseInt(pill.getAttribute('data-category-id'), 10) || 0;
+                categoriesEl.querySelectorAll('.pos-cat-pill').forEach(function (el) {
+                    el.classList.toggle('active', el === pill);
+                });
+                loadProducts(true);
+            });
+        }
+        if (holdCartBtn) {
+            holdCartBtn.addEventListener('click', holdCurrentCart);
+        }
+        if (heldCartsBar) {
+            heldCartsBar.addEventListener('click', function (e) {
+                var resumeBtn = e.target.closest('[data-hold-resume]');
+                if (resumeBtn) {
+                    resumeHeldCart(parseInt(resumeBtn.getAttribute('data-hold-resume'), 10));
+                    return;
+                }
+                var dropBtn = e.target.closest('[data-hold-drop]');
+                if (dropBtn) {
+                    var idx = parseInt(dropBtn.getAttribute('data-hold-drop'), 10);
+                    heldCarts.splice(idx, 1);
+                    saveHeldCarts();
+                    renderHeldCarts();
+                }
+            });
         }
         if (favouritesEl) {
             favouritesEl.addEventListener('click', function (e) {
@@ -1046,7 +1210,14 @@
             if (e.key === 'F2') { e.preventDefault(); if (searchInput) { searchInput.focus(); } }
             else if (e.key === 'F4') { e.preventDefault(); if (customerEl) { customerEl.focus(); } }
             else if (e.key === 'F8') { e.preventDefault(); if (!completeBtn.disabled) { completeSale(); } }
-            else if (e.key === 'F9') { e.preventDefault(); if (cart.length > 0) { resetSaleForm(); } }
+            else if (e.key === 'F9') {
+                e.preventDefault();
+                if (cart.length > 0) {
+                    askConfirm('Clear all items from the current sale?', function () {
+                        resetSaleForm();
+                    });
+                }
+            }
             else if (e.key === 'Escape' && modal && modal.open) { closeReceipt(); }
         });
         if (completeBtn) { completeBtn.addEventListener('click', completeSale); }
@@ -1060,13 +1231,18 @@
         }
         if (cartItemsEl) {
             cartItemsEl.addEventListener('click', function (e) {
-                var btn = e.target.closest('[data-act]');
+                var btn = e.target.closest('button[data-act]');
                 if (!btn) { return; }
                 var id = parseInt(btn.getAttribute('data-id'), 10);
                 var act = btn.getAttribute('data-act');
                 if (act === 'inc') { updateQty(id, 1); }
                 else if (act === 'dec') { updateQty(id, -1); }
                 else if (act === 'del') { cart = cart.filter(function (i) { return i.id !== id; }); renderCart(); }
+            });
+            cartItemsEl.addEventListener('change', function (e) {
+                var input = e.target.closest('input.qty-input[data-act="set"]');
+                if (!input) { return; }
+                setQty(parseInt(input.getAttribute('data-id'), 10), input.value);
             });
         }
         var printBtn = document.getElementById('printReceiptBtn');
@@ -1083,6 +1259,7 @@
         if (modal) {
             modal.addEventListener('click', function (e) { if (e.target === modal) { closeReceipt(); } });
         }
+        renderHeldCarts();
         renderCart();
         loadProducts(true);
     }
@@ -1174,6 +1351,46 @@
                 e.preventDefault();
                 showToast('Add at least one item to the purchase order.', 'error');
             }
+        });
+    }
+
+    /* ---------- Users Page Edit Modal ---------- */
+    var editUserModal = document.getElementById('editUserModal');
+    var editUserForm = document.getElementById('editUserForm');
+    if (editUserModal && editUserForm) {
+        var editUserClose = document.getElementById('closeEditUserModal');
+        var editUserCancel = document.getElementById('cancelEditUserModal');
+        var closeUserModal = function () {
+            if (typeof editUserModal.close === 'function' && editUserModal.open) {
+                editUserModal.close();
+            } else {
+                editUserModal.removeAttribute('open');
+            }
+        };
+
+        document.querySelectorAll('.btn-edit-user').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var id = btn.getAttribute('data-user-id');
+                editUserForm.setAttribute('action', BASE + 'users/' + encodeURIComponent(id));
+                document.getElementById('edit_user_name').value = btn.getAttribute('data-user-name') || '';
+                document.getElementById('edit_user_email').value = btn.getAttribute('data-user-email') || '';
+                document.getElementById('edit_user_role').value = btn.getAttribute('data-user-role') || 'cashier';
+                document.getElementById('edit_user_store').value = btn.getAttribute('data-user-store') || '';
+                document.getElementById('edit_user_active').checked = btn.getAttribute('data-user-active') === '1';
+                document.getElementById('edit_user_password').value = '';
+
+                if (typeof editUserModal.showModal === 'function') {
+                    editUserModal.showModal();
+                } else {
+                    editUserModal.setAttribute('open', '');
+                }
+            });
+        });
+
+        if (editUserClose) { editUserClose.addEventListener('click', closeUserModal); }
+        if (editUserCancel) { editUserCancel.addEventListener('click', closeUserModal); }
+        editUserModal.addEventListener('click', function (e) {
+            if (e.target === editUserModal) { closeUserModal(); }
         });
     }
 

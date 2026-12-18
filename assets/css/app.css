@@ -3032,6 +3032,335 @@ a:hover {
     }
 }
 
+.text-success-strong {
+    color: #15803d;
+    font-weight: 700;
+}
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mb-2 { margin-bottom: 1rem; }
+.max-w-sm { max-width: 320px; }
+
+.input-with-action {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.input-with-action input {
+    flex: 1;
+    min-width: 0;
+}
+
+.hint-block {
+    display: block;
+    margin-top: 0.5rem;
+}
+
+/* Installer Status Helpers */
+.installer-status-badge-wrap {
+    margin-bottom: 1.25rem;
+}
+
+.installer-status-badge {
+    font-size: 0.95rem;
+    padding: 0.4rem 0.85rem;
+}
+
+.installer-installed-actions {
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.installer-installed-actions .btn {
+    flex: 1;
+    justify-content: center;
+}
+
+.installer-reinstall-wrap {
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+    text-align: center;
+}
+
+.installer-locked-note {
+    text-align: center;
+    font-size: 0.92rem;
+}
+
+.installer-mb {
+    margin-bottom: 1.25rem;
+}
+
+/* Two-Factor & Profile UI */
+.twofa-status-box {
+    margin-top: 0.35rem;
+}
+
+.twofa-status-line {
+    margin-bottom: 0.4rem;
+}
+
+.recovery-panel {
+    margin: 1.25rem 0;
+    padding: 1.25rem;
+    background: var(--brand-50);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.recovery-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.recovery-panel-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--ink);
+}
+
+.recovery-panel-desc {
+    font-size: 0.88rem;
+    margin-bottom: 0.75rem;
+}
+
+.recovery-warning {
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+    padding: 0.6rem 0.85rem;
+}
+
+.accordion-box {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    background: #ffffff;
+}
+
+.accordion-summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--brand-700);
+    font-size: 0.9rem;
+}
+
+.twofa-disable-form {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+}
+
+.qr-setup-box {
+    text-align: center;
+    margin: 1.25rem 0;
+    padding: 1.25rem;
+    background: var(--brand-50);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+}
+
+.qr-frame {
+    display: inline-block;
+    padding: 10px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    min-width: 180px;
+    min-height: 180px;
+}
+
+.mono-input {
+    font-family: monospace;
+    font-weight: 700;
+}
+
+.mono-textarea {
+    font-family: monospace;
+    font-size: 0.8rem;
+}
+
+.totp-code-input {
+    max-width: 180px;
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    text-align: center;
+}
+
+/* POS Topbar & Enhancements */
+.pos-topbar-links {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.pos-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+}
+
+.pos-cat-pill {
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--line-strong);
+    background: #ffffff;
+    color: var(--ink-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.pos-cat-pill:hover {
+    border-color: var(--brand-500);
+    color: var(--brand-700);
+    background: var(--brand-50);
+}
+
+.pos-cat-pill.active {
+    background: var(--brand-600);
+    border-color: var(--brand-600);
+    color: #ffffff;
+}
+
+.cart-head-actions {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.held-carts-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px dashed var(--line);
+}
+
+.held-cart-chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--amber-border);
+    background: var(--amber-bg);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    font-size: 0.78rem;
+}
+
+.held-cart-resume {
+    border: none;
+    background: transparent;
+    color: #92400e;
+    font-weight: 700;
+    padding: 0.25rem 0.55rem;
+    cursor: pointer;
+}
+
+.held-cart-resume:hover {
+    background: rgba(245, 158, 11, 0.15);
+}
+
+.held-cart-drop {
+    border: none;
+    background: transparent;
+    color: var(--red-dark);
+    font-weight: 700;
+    padding: 0.25rem 0.45rem;
+    cursor: pointer;
+}
+
+.qty-input {
+    width: 44px;
+    height: 28px;
+    text-align: center;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--ink);
+    background: #ffffff;
+    -moz-appearance: textfield;
+}
+
+.qty-input::-webkit-inner-spin-button,
+.qty-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Edit User Modal */
+.edit-modal {
+    border: 0;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    padding: 0;
+    background: transparent;
+    width: min(520px, calc(100vw - 1.5rem));
+    margin: auto;
+    animation: modal-zoom 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.edit-modal::backdrop {
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(6px);
+}
+
+.edit-modal-content {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+}
+
+.edit-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.edit-modal-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.card-centered-md {
+    max-width: 640px;
+    margin: 0 auto 1.5rem;
+}
+
+.qr-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--ink);
+}
+
+.btn-row-between {
+    justify-content: space-between;
+}
+
+@media (max-width: 640px) {
+    .pos-topbar-links .btn {
+        padding: 0.28rem 0.55rem;
+        font-size: 0.76rem;
+        min-height: 30px;
+    }
+}
+
 /* ============================================================
    PRINT MEDIA STYLES
    ============================================================ */

@@ -26,36 +26,74 @@ class ReportController
              FROM sales s WHERE s.store_id = ? AND $range",
             array_merge([$storeId], $rangeParams)
         );
-        $totalSales = round((float) $totals['total_sales'], 2);
+        $grossSales = round((float) $totals['total_sales'], 2);
         $saleCount = (int) $totals['sale_count'];
+
+        $returnRange = "sr.created_at >= ? AND sr.created_at < DATE_ADD(?, INTERVAL 1 DAY) AND s.status = 'completed'";
+        $returnsTotal = round((float) Database::value(
+            "SELECT COALESCE(SUM(sr.total), 0)
+             FROM sale_returns sr
+             INNER JOIN sales s ON s.id = sr.sale_id
+             WHERE sr.store_id = ? AND $returnRange",
+            array_merge([$storeId], $rangeParams)
+        ), 2);
+        $totalSales = round(max(0.0, $grossSales - $returnsTotal), 2);
         $avgSale = $saleCount > 0 ? round($totalSales / $saleCount, 2) : 0.0;
 
-        $totalItems = (int) Database::value(
+        $soldItems = (int) Database::value(
             "SELECT COALESCE(SUM(si.quantity), 0)
              FROM sale_items si
              INNER JOIN sales s ON s.id = si.sale_id
              WHERE s.store_id = ? AND $range",
             array_merge([$storeId], $rangeParams)
         );
-
-        $topProducts = Database::fetchAll(
-            "SELECT si.product_name, SUM(si.quantity) AS total_qty, SUM(si.subtotal) AS total
-             FROM sale_items si
-             INNER JOIN sales s ON s.id = si.sale_id
-             WHERE s.store_id = ? AND $range
-             GROUP BY si.product_name
-             ORDER BY total DESC
-             LIMIT 10",
+        $returnedItems = (int) Database::value(
+            "SELECT COALESCE(SUM(sri.quantity), 0)
+             FROM sale_return_items sri
+             INNER JOIN sale_returns sr ON sr.id = sri.sale_return_id
+             INNER JOIN sales s ON s.id = sr.sale_id
+             WHERE sr.store_id = ? AND $returnRange",
             array_merge([$storeId], $rangeParams)
         );
+        $totalItems = max(0, $soldItems - $returnedItems);
 
-        $cogs = round((float) Database::value(
+        $topProducts = Database::fetchAll(
+            "SELECT product_name, SUM(qty) AS total_qty, SUM(amount) AS total
+             FROM (
+                 SELECT si.product_name, si.quantity AS qty, si.subtotal AS amount
+                 FROM sale_items si
+                 INNER JOIN sales s ON s.id = si.sale_id
+                 WHERE s.store_id = ? AND $range
+                 UNION ALL
+                 SELECT sri.product_name, -sri.quantity AS qty, -sri.subtotal AS amount
+                 FROM sale_return_items sri
+                 INNER JOIN sale_returns sr ON sr.id = sri.sale_return_id
+                 INNER JOIN sales s ON s.id = sr.sale_id
+                 WHERE sr.store_id = ? AND $returnRange
+             ) t
+             GROUP BY product_name
+             HAVING SUM(qty) > 0
+             ORDER BY total DESC
+             LIMIT 10",
+            array_merge([$storeId], $rangeParams, [$storeId], $rangeParams)
+        );
+
+        $soldCogs = (float) Database::value(
             "SELECT COALESCE(SUM(si.cost_price * si.quantity), 0)
              FROM sale_items si
              INNER JOIN sales s ON s.id = si.sale_id
              WHERE s.store_id = ? AND $range",
             array_merge([$storeId], $rangeParams)
-        ), 2);
+        );
+        $returnedCogs = (float) Database::value(
+            "SELECT COALESCE(SUM(sri.cost_price * sri.quantity), 0)
+             FROM sale_return_items sri
+             INNER JOIN sale_returns sr ON sr.id = sri.sale_return_id
+             INNER JOIN sales s ON s.id = sr.sale_id
+             WHERE sr.store_id = ? AND $returnRange",
+            array_merge([$storeId], $rangeParams)
+        );
+        $cogs = round(max(0.0, $soldCogs - $returnedCogs), 2);
 
         $expenses = (float) Database::value(
             'SELECT COALESCE(SUM(amount), 0) FROM expenses e
@@ -82,6 +120,8 @@ class ReportController
         return view('reports.index', [
             'title' => 'Reports',
             'sales' => $sales,
+            'grossSales' => $grossSales,
+            'returnsTotal' => $returnsTotal,
             'totalSales' => $totalSales,
             'totalItems' => $totalItems,
             'avgSale' => $avgSale,
@@ -103,13 +143,23 @@ class ReportController
         $dateFrom = (string) $request->query('date_from', date('Y-m-01'));
         $dateTo = (string) $request->query('date_to', date('Y-m-d'));
 
-        $totalSales = (float) Database::value(
+        $grossSales = (float) Database::value(
             "SELECT COALESCE(SUM(total), 0) FROM sales
              WHERE store_id = ? AND created_at >= ? AND created_at < DATE_ADD(?, INTERVAL 1 DAY)
              AND status = 'completed'",
             [$storeId, $dateFrom, $dateTo]
         );
-        $totalCogs = (float) Database::value(
+        $returnsTotal = (float) Database::value(
+            "SELECT COALESCE(SUM(sr.total), 0)
+             FROM sale_returns sr
+             INNER JOIN sales s ON s.id = sr.sale_id
+             WHERE sr.store_id = ? AND sr.created_at >= ? AND sr.created_at < DATE_ADD(?, INTERVAL 1 DAY)
+             AND s.status = 'completed'",
+            [$storeId, $dateFrom, $dateTo]
+        );
+        $totalSales = max(0.0, round($grossSales - $returnsTotal, 2));
+
+        $soldCogs = (float) Database::value(
             "SELECT COALESCE(SUM(si.cost_price * si.quantity), 0)
              FROM sale_items si
              INNER JOIN sales s ON s.id = si.sale_id
@@ -117,6 +167,17 @@ class ReportController
              AND s.status = 'completed'",
             [$storeId, $dateFrom, $dateTo]
         );
+        $returnedCogs = (float) Database::value(
+            "SELECT COALESCE(SUM(sri.cost_price * sri.quantity), 0)
+             FROM sale_return_items sri
+             INNER JOIN sale_returns sr ON sr.id = sri.sale_return_id
+             INNER JOIN sales s ON s.id = sr.sale_id
+             WHERE sr.store_id = ? AND sr.created_at >= ? AND sr.created_at < DATE_ADD(?, INTERVAL 1 DAY)
+             AND s.status = 'completed'",
+            [$storeId, $dateFrom, $dateTo]
+        );
+        $totalCogs = max(0.0, round($soldCogs - $returnedCogs, 2));
+
         $totalExpenses = (float) Database::value(
             'SELECT COALESCE(SUM(amount), 0) FROM expenses
              WHERE store_id = ? AND created_at >= ? AND created_at < DATE_ADD(?, INTERVAL 1 DAY)',
@@ -125,7 +186,7 @@ class ReportController
 
         $filename = 'report_' . $dateFrom . '_to_' . $dateTo . '.csv';
 
-        return Response::download($filename, static function () use ($storeId, $dateFrom, $dateTo, $totalSales, $totalCogs, $totalExpenses): void {
+        return Response::download($filename, static function () use ($storeId, $dateFrom, $dateTo, $grossSales, $returnsTotal, $totalSales, $totalCogs, $totalExpenses): void {
             $handle = fopen('php://output', 'w');
             fwrite($handle, "\xEF\xBB\xBF"); // UTF-8 BOM for Excel
 
@@ -136,6 +197,8 @@ class ReportController
             fputcsv($handle, ['Period:', $dateFrom . ' to ' . $dateTo], ',', '"', "\\");
             fputcsv($handle, [], ',', '"', "\\");
             fputcsv($handle, ['SUMMARY'], ',', '"', "\\");
+            fputcsv($handle, ['Gross Sales', csv_cell(number_format($grossSales, 2))], ',', '"', "\\");
+            fputcsv($handle, ['Returns / Refunds', csv_cell(number_format($returnsTotal, 2))], ',', '"', "\\");
             fputcsv($handle, ['Total Sales', csv_cell(number_format($totalSales, 2))], ',', '"', "\\");
             fputcsv($handle, ['Cost of Goods Sold', csv_cell(number_format($totalCogs, 2))], ',', '"', "\\");
             fputcsv($handle, ['Total Expenses', csv_cell(number_format($totalExpenses, 2))], ',', '"', "\\");

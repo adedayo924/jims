@@ -1,6 +1,8 @@
 <?php
 /** @var array<int, array<string, mixed>> $sales */
 /** @var array<int, array<string, mixed>> $topProducts */
+/** @var float $grossSales */
+/** @var float $returnsTotal */
 /** @var float $totalSales */
 /** @var int $totalItems */
 /** @var float $avgSale */
@@ -42,8 +44,11 @@
 
 <div class="stats">
     <div class="stat-card">
-        <div class="stat-label">Total Sales</div>
+        <div class="stat-label">Net Sales</div>
         <div class="stat-value"><?= e(money($totalSales)) ?></div>
+        <?php if (($returnsTotal ?? 0) > 0): ?>
+            <div class="stat-footer muted">Gross <?= e(money($grossSales ?? $totalSales)) ?> &minus; Returns <?= e(money($returnsTotal)) ?></div>
+        <?php endif; ?>
     </div>
     <div class="stat-card">
         <div class="stat-label">Items Sold</div>

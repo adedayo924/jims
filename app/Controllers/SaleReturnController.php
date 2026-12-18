@@ -119,11 +119,29 @@ class SaleReturnController
                     throw new \RuntimeException('Select at least one item quantity to return.');
                 }
 
-                $subtotal = round($subtotal, 2);
-                $tax = (float) $sale['subtotal'] > 0
-                    ? round($subtotal * (float) $sale['tax_amount'] / (float) $sale['subtotal'], 2)
+                $rawSubtotal = round($subtotal, 2);
+                $saleSubtotal = round((float) $sale['subtotal'], 2);
+                $saleDiscount = round((float) ($sale['discount_amount'] ?? 0), 2);
+                $discountShare = $saleSubtotal > 0
+                    ? round($rawSubtotal * $saleDiscount / $saleSubtotal, 2)
+                    : 0.0;
+                $subtotal = round(max(0.0, $rawSubtotal - $discountShare), 2);
+
+                $netSaleSubtotal = round(max(0.0, $saleSubtotal - $saleDiscount), 2);
+                $tax = $netSaleSubtotal > 0
+                    ? round($subtotal * (float) $sale['tax_amount'] / $netSaleSubtotal, 2)
                     : 0.0;
                 $total = round($subtotal + $tax, 2);
+
+                $alreadyReturnedTotal = (float) Database::value(
+                    'SELECT COALESCE(SUM(total), 0) FROM sale_returns WHERE sale_id = ?',
+                    [$saleId]
+                );
+                $maxRefundable = round(max(0.0, (float) $sale['total'] - $alreadyReturnedTotal), 2);
+                if ($total > $maxRefundable) {
+                    $total = $maxRefundable;
+                    $subtotal = round(max(0.0, $total - $tax), 2);
+                }
 
                 $returnId = SaleReturn::create([
                     'store_id' => $storeId,

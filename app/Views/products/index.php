@@ -101,7 +101,7 @@
 <?= partial('partials.pagination', ['total' => $total, 'page' => $page, 'per_page' => $per_page, 'last_page' => $last_page]) ?>
 
 <div class="card">
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
+    <div class="card-head-row">
         <div>
             <h2>Import Products from CSV</h2>
             <p class="muted">Upload a comma-separated CSV file. Required columns: <strong>SKU</strong>, <strong>Name</strong>. Existing SKUs are skipped.</p>
@@ -110,7 +110,7 @@
             <a href="<?= e(url('/products/template')) ?>" class="btn btn-sm" download="products_template.csv">Get Sample CSV</a>
         </div>
     </div>
-    <form method="post" action="<?= e(url('/products/import')) ?>" enctype="multipart/form-data" class="form-inline" style="margin-top:1rem;">
+    <form method="post" action="<?= e(url('/products/import')) ?>" enctype="multipart/form-data" class="form-inline mt-2">
         <?= csrf_field() ?>
         <input type="file" name="file" accept=".csv,.txt" required class="input-file">
         <button type="submit" class="btn btn-success">Upload and Import</button>

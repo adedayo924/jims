@@ -23,6 +23,7 @@ $path = App\Core\Request::capture()->path();
             <a href="<?= e(url('/inventory')) ?>" class="mobile-nav-link <?= str_starts_with($path, '/inventory') ? 'active' : '' ?>">Inventory</a>
             <a href="<?= e(url('/purchases')) ?>" class="mobile-nav-link <?= str_starts_with($path, '/purchases') ? 'active' : '' ?>">Purchases</a>
             <a href="<?= e(url('/suppliers')) ?>" class="mobile-nav-link <?= str_starts_with($path, '/suppliers') ? 'active' : '' ?>">Suppliers</a>
+            <a href="<?= e(url('/warehouses')) ?>" class="mobile-nav-link <?= str_starts_with($path, '/warehouses') ? 'active' : '' ?>">Warehouses</a>
         </div>
 
         <div class="mobile-nav-group">

@@ -35,14 +35,11 @@ class SettingController
             abort(500, 'No store configured.');
         }
 
-        $user = User::find(1);
-
         return view('settings.index', [
             'title' => 'Settings',
             'store' => $store,
             'currencies' => self::CURRENCIES,
             'expiryAlertDays' => (int) Setting::get('expiry_alert_days', 30),
-            'user' => $user,
         ]);
     }
 
@@ -101,11 +98,10 @@ class SettingController
             abort(404, 'User not found.');
         }
 
-        $secret = $user['two_factor_secret'] ?? Totp::generateSecret();
-
-        if (empty($user['two_factor_secret'])) {
-            User::update($userId, ['two_factor_secret' => $secret]);
-            $user = User::find($userId);
+        $secret = (string) (Session::get('_2fa_setup_secret') ?? '');
+        if ($secret === '') {
+            $secret = Totp::generateSecret();
+            Session::set('_2fa_setup_secret', $secret);
         }
 
         $provisioningUri = Totp::provisioningUri(
@@ -127,14 +123,15 @@ class SettingController
         $code = preg_replace('/\D/', '', (string) $request->input('code', '')) ?? '';
         $userId = (int) Auth::id();
         $user = User::find($userId);
+        $secret = (string) (Session::get('_2fa_setup_secret') ?? '');
 
-        if (!$user || empty($user['two_factor_secret'])) {
+        if (!$user || $secret === '') {
             flash_error('Please start the 2FA setup first.');
 
             return redirect('/settings/2fa-setup');
         }
 
-        if (strlen($code) !== 6 || !Totp::verify((string) $user['two_factor_secret'], $code)) {
+        if (strlen($code) !== 6 || !Totp::verify($secret, $code)) {
             flash_error('Invalid or expired authentication code. Please check your authenticator app and try again.');
 
             return back('/settings/2fa-setup');
@@ -142,9 +139,11 @@ class SettingController
 
         $recovery = TwoFactorRecovery::generate(8);
         User::update($userId, [
+            'two_factor_secret' => $secret,
             'two_factor_enabled' => 1,
             'two_factor_recovery_codes' => json_encode($recovery['hashed']),
         ]);
+        Session::remove('_2fa_setup_secret');
         Session::set('_2fa_new_recovery_codes', $recovery['plain']);
 
         Audit::log('user.2fa_enabled', 'user', $userId);

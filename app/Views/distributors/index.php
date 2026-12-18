@@ -124,6 +124,6 @@
                 </tbody>
             </table>
         </div>
-        <?= partial('partials.pagination', ['total' => $distributors, 'page' => $page, 'last_page' => $last_page]) ?>
+        <?= partial('partials.pagination', ['total' => $total, 'page' => $page, 'last_page' => $last_page]) ?>
     </div>
 </div>

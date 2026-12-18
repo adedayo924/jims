@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-echo "=== INSTALLER END-TO-END TEST ===\n";
+echo "=== INSTALLER END-TO-END SECURITY TEST ===\n";
 
 $php = 'C:\\wamp64\\bin\\php\\php8.3.28\\php.exe';
 $host = '127.0.0.1';
@@ -21,7 +21,7 @@ if (!is_resource($serverProc)) {
 }
 usleep(400000); // 400ms
 
-function curlReq(string $url, array $post = null): array
+function curlReq(string $url, ?array $post = null): array
 {
     $ch = curl_init($url);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -39,39 +39,42 @@ function curlReq(string $url, array $post = null): array
     return ['code' => $code, 'body' => $body];
 }
 
-// 1. Test GET install.php (should return 200 with "Application Installed & Ready")
-$res1 = curlReq("http://$host:$port/install.php");
-if ($res1['code'] !== 200 || !str_contains($res1['body'], 'Application Installed')) {
-    echo "FAILED: Expected 200 with 'Application Installed', got {$res1['code']}\n";
-    echo "Body:\n" . substr($res1['body'], 0, 1000) . "\n";
-    proc_terminate($serverProc);
-    exit(1);
-}
-echo "[1/3] GET install.php returns 200 with installed status card... PASS\n";
+try {
+    // 1. Anonymous GET install.php (returns 200 without leaking DB config)
+    $res1 = curlReq("http://$host:$port/install.php");
+    if (
+        $res1['code'] !== 200
+        || !str_contains($res1['body'], 'Application Installed')
+        || str_contains($res1['body'], 'Reinstall or Reconfigure Database')
+    ) {
+        echo "FAILED: Expected locked installed status page, got {$res1['code']}\n";
+        exit(1);
+    }
+    echo "[1/3] Anonymous GET install.php hides DB details and reinstall action... PASS\n";
 
-// 2. Test GET install.php?reinstall=1 (should return 200 with the full setup wizard)
-$res2 = curlReq("http://$host:$port/install.php?reinstall=1");
-if ($res2['code'] !== 200 || !str_contains($res2['body'], 'Database Configuration') || !str_contains($res2['body'], 'Complete Installation')) {
-    echo "FAILED: Expected 200 with setup wizard, got {$res2['code']}\n";
-    proc_terminate($serverProc);
-    exit(1);
-}
-echo "[2/3] GET install.php?reinstall=1 returns 200 with full Setup Wizard... PASS\n";
+    // 2. Anonymous GET install.php?reinstall=1 must remain locked
+    $res2 = curlReq("http://$host:$port/install.php?reinstall=1");
+    if ($res2['code'] !== 200 || str_contains($res2['body'], 'Database Configuration')) {
+        echo "FAILED: Anonymous ?reinstall=1 exposed setup wizard\n";
+        exit(1);
+    }
+    echo "[2/3] Anonymous GET install.php?reinstall=1 remains locked... PASS\n";
 
-// 3. Test POST install.php?action=test (AJAX database test)
-$res3 = curlReq("http://$host:$port/install.php?action=test", [
-    'db_host' => '127.0.0.1',
-    'db_port' => '3306',
-    'db_database' => 'jims',
-    'db_username' => 'root',
-    'db_password' => '',
-]);
-if ($res3['code'] !== 200 || !str_contains($res3['body'], 'successful')) {
-    echo "FAILED: AJAX test failed, response: {$res3['body']}\n";
+    // 3. Anonymous POST install.php?action=test must be rejected with 403
+    $res3 = curlReq("http://$host:$port/install.php?action=test", [
+        'db_host' => '127.0.0.1',
+        'db_port' => '3306',
+        'db_database' => 'jims',
+        'db_username' => 'root',
+        'db_password' => '',
+    ]);
+    if ($res3['code'] !== 403) {
+        echo "FAILED: Expected 403 for anonymous ?action=test, got {$res3['code']} ({$res3['body']})\n";
+        exit(1);
+    }
+    echo "[3/3] Anonymous POST install.php?action=test rejected with 403... PASS\n";
+} finally {
     proc_terminate($serverProc);
-    exit(1);
 }
-echo "[3/3] POST install.php?action=test connects to MySQL and returns JSON success... PASS\n";
 
-proc_terminate($serverProc);
-echo ">>> ALL INSTALLER TESTS PASSED! <<<\n";
+echo ">>> ALL INSTALLER SECURITY TESTS PASSED! <<<\n";

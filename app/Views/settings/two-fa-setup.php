@@ -10,37 +10,37 @@
     </div>
 </div>
 
-<div class="card" style="max-width: 640px; margin: 0 auto;">
-    <h2 style="margin-bottom: 0.5rem;">Configure Authenticator App</h2>
-    <p class="muted" style="margin-bottom: 1.5rem; font-size: 0.9rem;">
+<div class="card card-centered-md">
+    <h2 class="mb-2">Configure Authenticator App</h2>
+    <p class="muted mb-2">
         Scan the QR code below using Google Authenticator, Microsoft Authenticator, 1Password, or Authy.
     </p>
 
     <!-- QR Code Scan Section -->
-    <div style="text-align: center; margin: 1.5rem 0 2rem; padding: 1.5rem; background: var(--brand-50); border-radius: 12px; border: 1px solid var(--line);">
-        <label style="display: block; font-weight: 700; margin-bottom: 1rem; color: var(--ink);">Scan QR Code with your camera</label>
-        <div id="qrcodeContainer" style="display: inline-block; padding: 12px; background: #ffffff; border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--shadow); min-width: 224px; min-height: 224px;"></div>
-        <p class="hint" style="margin-top: 0.75rem;">Open your authenticator app and tap <strong>+ (Add account)</strong> &gt; <strong>Scan QR code</strong>.</p>
+    <div class="qr-setup-box">
+        <label class="qr-label">Scan QR Code with your camera</label>
+        <div id="qrcodeContainer" class="qr-frame"></div>
+        <p class="hint mt-1">Open your authenticator app and tap <strong>+ (Add account)</strong> &gt; <strong>Scan QR code</strong>.</p>
     </div>
 
     <!-- Manual Key Accordion / Section -->
-    <details style="margin-bottom: 1.75rem; border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem 1rem; background: #fff;">
-        <summary style="font-weight: 600; cursor: pointer; color: var(--brand-700); font-size: 0.9rem;">
+    <details class="accordion-box mb-2">
+        <summary class="accordion-summary">
             Cannot scan the QR code? Click for Manual Entry Key
         </summary>
-        <div style="margin-top: 1rem;">
+        <div class="mt-2">
             <div class="form-group">
                 <label for="secretInput">Manual Setup Secret Key</label>
-                <div style="display: flex; gap: 0.5rem; align-items: center;">
-                    <input type="text" id="secretInput" value="<?= e($secret) ?>" readonly style="flex: 1; font-family: monospace; font-size: 1.1rem; letter-spacing: 0.08em; font-weight: 700; background: var(--brand-50); text-align: center;">
+                <div class="input-with-action">
+                    <input type="text" id="secretInput" value="<?= e($secret) ?>" readonly class="mono-input">
                     <button type="button" class="btn btn-sm" id="copyBtn">Copy</button>
                 </div>
                 <small class="hint">In your authenticator app, choose "Enter setup key", name it <code><?= e($user['email'] ?? 'JIMS') ?></code>, and paste this key.</small>
             </div>
 
-            <div class="form-group" style="margin-top: 1rem;">
+            <div class="form-group mt-2">
                 <label for="provisioningUri">Provisioning URI</label>
-                <textarea id="provisioningUri" rows="2" readonly style="font-family: monospace; font-size: 0.82rem; background: var(--brand-50);"><?= e($provisioningUri) ?></textarea>
+                <textarea id="provisioningUri" rows="2" readonly class="mono-textarea"><?= e($provisioningUri) ?></textarea>
             </div>
         </div>
     </details>
@@ -49,13 +49,13 @@
     <form method="post" action="<?= e(url('/settings/2fa-verify')) ?>">
         <?= csrf_field() ?>
 
-        <div class="form-group" style="border-top: 2px solid var(--line); padding-top: 1.5rem;">
-            <label for="codeInput" style="font-size: 1rem; font-weight: 700;">Enter 6-Digit Verification Code <span class="req">*</span></label>
-            <input type="text" id="codeInput" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="123456" required autofocus style="max-width: 220px; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.25em; text-align: center;">
-            <small class="hint">Enter the 6-digit code currently shown in your authenticator app to activate 2FA.</small>
+        <div class="form-group twofa-disable-form">
+            <label for="codeInput">Enter 6-Digit Verification Code <span class="req">*</span></label>
+            <input type="text" id="codeInput" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="123456" required autofocus class="totp-code-input">
+            <small class="hint hint-block">Enter the 6-digit code currently shown in your authenticator app to activate 2FA.</small>
         </div>
 
-        <div class="btn-row" style="margin-top: 1.75rem; display: flex; justify-content: space-between; align-items: center;">
+        <div class="btn-row btn-row-between mt-2">
             <a href="<?= e(url('/settings')) ?>" class="btn">Cancel</a>
             <button type="submit" class="btn btn-primary btn-lg">Verify &amp; Enable 2FA</button>
         </div>

@@ -3,7 +3,7 @@ $role = auth_role();
 $isManager = in_array($role, ['admin', 'manager'], true);
 $path = App\Core\Request::capture()->path();
 
-$isCatalogActive = str_starts_with($path, '/products') || str_starts_with($path, '/inventory') || str_starts_with($path, '/purchases') || str_starts_with($path, '/suppliers');
+$isCatalogActive = str_starts_with($path, '/products') || str_starts_with($path, '/inventory') || str_starts_with($path, '/purchases') || str_starts_with($path, '/suppliers') || str_starts_with($path, '/warehouses');
 $isSalesActive = str_starts_with($path, '/sales') || str_starts_with($path, '/returns') || str_starts_with($path, '/customers') || str_starts_with($path, '/distributors');
 $isFinanceActive = str_starts_with($path, '/shifts') || str_starts_with($path, '/expenses') || str_starts_with($path, '/reports') || str_starts_with($path, '/audit-logs');
 $isSettingsActive = str_starts_with($path, '/settings') || str_starts_with($path, '/users');
@@ -44,6 +44,10 @@ $isSettingsActive = str_starts_with($path, '/settings') || str_starts_with($path
                 <a href="<?= e(url('/suppliers')) ?>" class="dropdown-item <?= str_starts_with($path, '/suppliers') ? 'active' : '' ?>" role="menuitem">
                     <strong>Suppliers</strong>
                     <span class="item-desc">Vendor directory & payables</span>
+                </a>
+                <a href="<?= e(url('/warehouses')) ?>" class="dropdown-item <?= str_starts_with($path, '/warehouses') ? 'active' : '' ?>" role="menuitem">
+                    <strong>Warehouses</strong>
+                    <span class="item-desc">Storage locations & facilities</span>
                 </a>
             </div>
         </div>

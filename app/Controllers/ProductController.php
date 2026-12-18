@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Core\Audit;
 use App\Core\Database;
 use App\Core\Request;
 use App\Core\Response;
@@ -13,6 +14,7 @@ use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\Setting;
+use App\Models\StockMovement;
 use App\Models\Unit;
 
 class ProductController
@@ -119,25 +121,43 @@ class ProductController
         $alertQty = (int) ($input['alert_quantity'] ?? 10);
         $stockQty = (int) ($input['stock_quantity'] ?? 0);
 
-        $productId = Product::create([
-            'name' => trim((string) $input['name']),
-            'slug' => $this->uniqueSlug('products', slugify((string) $input['name'])),
-            'sku' => trim((string) $input['sku']),
-            'barcode' => ($input['barcode'] ?? '') ?: null,
-            'category_id' => ($input['category_id'] ?? '') ?: null,
-            'brand_id' => ($input['brand_id'] ?? '') ?: null,
-            'unit_id' => ($input['unit_id'] ?? '') ?: null,
-            'cost_price' => $input['cost_price'],
-            'sell_price' => $input['sell_price'],
-            'tax_rate' => $input['tax_rate'] ?? 0,
-            'commission_rate' => $input['commission_rate'] ?? 0,
-            'alert_quantity' => $alertQty,
-            'expiry_date' => $this->normalizeExpiryDate($input['expiry_date'] ?? null),
-            'description' => ($input['description'] ?? '') ?: null,
-            'is_active' => isset($input['is_active']) ? 1 : 0,
-        ]);
+        $productId = Database::transaction(function () use ($input, $alertQty, $stockQty): int {
+            $id = (int) Product::create([
+                'name' => trim((string) $input['name']),
+                'slug' => $this->uniqueSlug('products', slugify((string) $input['name'])),
+                'sku' => trim((string) $input['sku']),
+                'barcode' => ($input['barcode'] ?? '') ?: null,
+                'category_id' => ($input['category_id'] ?? '') ?: null,
+                'brand_id' => ($input['brand_id'] ?? '') ?: null,
+                'unit_id' => ($input['unit_id'] ?? '') ?: null,
+                'cost_price' => $input['cost_price'],
+                'sell_price' => $input['sell_price'],
+                'tax_rate' => $input['tax_rate'] ?? 0,
+                'commission_rate' => $input['commission_rate'] ?? 0,
+                'alert_quantity' => $alertQty,
+                'expiry_date' => $this->normalizeExpiryDate($input['expiry_date'] ?? null),
+                'description' => ($input['description'] ?? '') ?: null,
+                'is_active' => isset($input['is_active']) ? 1 : 0,
+            ]);
 
-        $this->setStock((int) $productId, $stockQty, $alertQty);
+            $this->setStock($id, $stockQty, $alertQty);
+
+            if ($stockQty > 0 && ($store = current_store()) !== null) {
+                StockMovement::record(
+                    (int) $store['id'],
+                    $id,
+                    $stockQty,
+                    'adjustment',
+                    'product',
+                    $id,
+                    'Initial stock on product creation'
+                );
+            }
+
+            Audit::log('product.created', 'product', $id, ['sku' => trim((string) $input['sku'])]);
+
+            return $id;
+        });
 
         flash_success('Product created successfully.');
 
@@ -198,31 +218,40 @@ class ProductController
         $adjustment = (int) ($input['stock_adjustment'] ?? 0);
         $alertQty = (int) ($input['alert_quantity'] ?? 10);
 
-        Product::update($id, [
-            'name' => trim((string) $input['name']),
-            'slug' => $this->uniqueSlug('products', slugify((string) $input['name']), $id),
-            'sku' => trim((string) $input['sku']),
-            'barcode' => ($input['barcode'] ?? '') ?: null,
-            'category_id' => ($input['category_id'] ?? '') ?: null,
-            'brand_id' => ($input['brand_id'] ?? '') ?: null,
-            'unit_id' => ($input['unit_id'] ?? '') ?: null,
-            'cost_price' => $input['cost_price'],
-            'sell_price' => $input['sell_price'],
-            'tax_rate' => $input['tax_rate'] ?? 0,
-            'commission_rate' => $input['commission_rate'] ?? 0,
-            'alert_quantity' => $alertQty,
-            'expiry_date' => $this->normalizeExpiryDate($input['expiry_date'] ?? null),
-            'description' => ($input['description'] ?? '') ?: null,
-            'is_active' => isset($input['is_active']) ? 1 : 0,
-        ]);
+        try {
+            Database::transaction(function () use ($id, $input, $adjustment, $alertQty): void {
+                Product::update($id, [
+                    'name' => trim((string) $input['name']),
+                    'slug' => $this->uniqueSlug('products', slugify((string) $input['name']), $id),
+                    'sku' => trim((string) $input['sku']),
+                    'barcode' => ($input['barcode'] ?? '') ?: null,
+                    'category_id' => ($input['category_id'] ?? '') ?: null,
+                    'brand_id' => ($input['brand_id'] ?? '') ?: null,
+                    'unit_id' => ($input['unit_id'] ?? '') ?: null,
+                    'cost_price' => $input['cost_price'],
+                    'sell_price' => $input['sell_price'],
+                    'tax_rate' => $input['tax_rate'] ?? 0,
+                    'commission_rate' => $input['commission_rate'] ?? 0,
+                    'alert_quantity' => $alertQty,
+                    'expiry_date' => $this->normalizeExpiryDate($input['expiry_date'] ?? null),
+                    'description' => ($input['description'] ?? '') ?: null,
+                    'is_active' => isset($input['is_active']) ? 1 : 0,
+                ]);
 
-        if ($adjustment !== 0) {
-            $this->adjustStock($id, $adjustment);
-        }
+                if ($adjustment !== 0) {
+                    $this->adjustStock($id, $adjustment);
+                }
 
-        $store = current_store();
-        if ($store !== null) {
-            Database::query('UPDATE product_store SET alert_quantity = ? WHERE product_id = ? AND store_id = ?', [$alertQty, $id, $store['id']]);
+                $store = current_store();
+                if ($store !== null) {
+                    Database::query('UPDATE product_store SET alert_quantity = ? WHERE product_id = ? AND store_id = ?', [$alertQty, $id, $store['id']]);
+                }
+            });
+        } catch (\RuntimeException $e) {
+            Session::flashOld($input);
+            flash_error($e->getMessage());
+
+            return back('/products/' . $id . '/edit');
         }
 
         flash_success('Product updated successfully.');
@@ -742,18 +771,43 @@ class ProductController
     private function adjustStock(int $productId, int $delta): void
     {
         $store = current_store();
-        if ($store === null) {
+        if ($store === null || $delta === 0) {
             return;
         }
 
-        $row = Database::fetch('SELECT * FROM product_store WHERE product_id = ? AND store_id = ?', [$productId, $store['id']]);
-        if ($row !== null) {
-            $newQty = max(0, (int) $row['quantity'] + $delta);
-            Database::query('UPDATE product_store SET quantity = ? WHERE id = ?', [$newQty, $row['id']]);
-        } elseif ($delta > 0) {
+        $storeId = (int) $store['id'];
+
+        if ($delta < 0) {
+            $updated = Database::query(
+                'UPDATE product_store SET quantity = quantity + ? WHERE product_id = ? AND store_id = ? AND quantity + ? >= 0',
+                [$delta, $productId, $storeId, $delta]
+            );
+            if ($updated->rowCount() !== 1) {
+                throw new \RuntimeException('Stock adjustment would make stock negative.');
+            }
+        } else {
             $alertQty = (int) (Product::find($productId)['alert_quantity'] ?? 10);
-            Database::insert('product_store', ['product_id' => $productId, 'store_id' => $store['id'], 'quantity' => $delta, 'alert_quantity' => $alertQty]);
+            Database::query(
+                'INSERT INTO product_store (product_id, store_id, quantity, alert_quantity)
+                 VALUES (?, ?, ?, ?)
+                 ON DUPLICATE KEY UPDATE quantity = quantity + VALUES(quantity)',
+                [$productId, $storeId, $delta, $alertQty]
+            );
         }
+
+        StockMovement::record(
+            $storeId,
+            $productId,
+            $delta,
+            'adjustment',
+            'product',
+            $productId,
+            'Product edit stock adjustment'
+        );
+        Audit::log('inventory.adjusted', 'product', $productId, [
+            'quantity' => $delta,
+            'source' => 'product_edit',
+        ]);
     }
 
     private function uniqueSlug(string $table, string $base, ?int $excludeId = null): string

@@ -23,7 +23,20 @@ class PosController
             abort(500, 'No store configured. Check your settings.');
         }
 
-        $customers = Customer::all('name ASC');
+        $customers = Database::fetchAll(
+            "SELECT c.*,
+                    COALESCE((
+                        SELECT SUM(s.total - s.paid)
+                        FROM sales s
+                        WHERE s.customer_id = c.id AND s.status = 'completed' AND s.total > s.paid
+                    ), 0) AS outstanding
+             FROM customers c
+             ORDER BY c.name ASC"
+        );
+
+        $categories = Database::fetchAll(
+            'SELECT id, name FROM categories ORDER BY name ASC'
+        );
 
         $distributors = Database::fetchAll(
             'SELECT id, name, code FROM distributors WHERE is_active = 1 ORDER BY name ASC'
@@ -33,6 +46,7 @@ class PosController
             'title' => 'POS',
             'posLayout' => true,
             'customers' => $customers,
+            'categories' => $categories,
             'distributors' => $distributors,
             'store' => $store,
             'shift' => CashShift::currentForUser(),
@@ -57,6 +71,12 @@ class PosController
             $where .= ' AND (p.name LIKE ? OR p.sku LIKE ? OR p.barcode LIKE ?)';
             $term = '%' . $search . '%';
             $params = [$term, $term, $term];
+        }
+
+        $categoryId = (int) $request->query('category_id', 0);
+        if ($categoryId > 0) {
+            $where .= ' AND p.category_id = ?';
+            $params[] = $categoryId;
         }
 
         $perPage = 60;

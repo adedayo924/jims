@@ -227,6 +227,9 @@ $router->delete('/report-presets/{id}', [ReportPresetsController::class, 'destro
 |--------------------------------------------------------------------------
 */
 $router->get('/warehouses', [WarehouseController::class, 'index'], ['auth', 'manager']);
+$router->post('/warehouses', [WarehouseController::class, 'store'], ['auth', 'manager', 'csrf']);
+$router->put('/warehouses/{id}', [WarehouseController::class, 'update'], ['auth', 'manager', 'csrf']);
+$router->delete('/warehouses/{id}', [WarehouseController::class, 'destroy'], ['auth', 'manager', 'csrf']);
 
 $router->get('/settings', [SettingController::class, 'index'], ['auth', 'manager']);
 $router->put('/settings', [SettingController::class, 'update'], ['auth', 'manager', 'csrf']);

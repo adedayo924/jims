@@ -30,7 +30,7 @@
             </div>
             <div class="form-group">
                 <label for="password">Password <span class="req">*</span></label>
-                <input type="password" id="password" name="password" required>
+                <input type="password" id="password" name="password" minlength="6" required>
                 <?= field_error('password') ?>
             </div>
             <div class="form-group">
@@ -81,13 +81,23 @@
                     <td><?= $u['is_active'] ? '<span class="badge badge-success">Active</span>' : '<span class="badge badge-danger">Inactive</span>' ?></td>
                     <td class="text-right">
                         <?php if ((int) $u['id'] === (int) auth_id()): ?>
-                            <span class="muted">(you)</span>
+                            <a class="btn btn-sm" href="<?= e(url('/profile')) ?>">Profile</a>
                         <?php else: ?>
-                            <form method="post" action="<?= e(url('/users/' . $u['id'])) ?>" class="inline" data-confirm="Delete this user?">
-                                <?= csrf_field() ?>
-                                <?= method_field('DELETE') ?>
-                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                            </form>
+                            <div class="inline-form">
+                                <button type="button"
+                                        class="btn btn-sm btn-edit-user"
+                                        data-user-id="<?= (int) $u['id'] ?>"
+                                        data-user-name="<?= e($u['name']) ?>"
+                                        data-user-email="<?= e($u['email']) ?>"
+                                        data-user-role="<?= e($u['role']) ?>"
+                                        data-user-store="<?= e((string) ($u['store_id'] ?? '')) ?>"
+                                        data-user-active="<?= $u['is_active'] ? '1' : '0' ?>">Edit</button>
+                                <form method="post" action="<?= e(url('/users/' . $u['id'])) ?>" class="inline" data-confirm="Delete this user?">
+                                    <?= csrf_field() ?>
+                                    <?= method_field('DELETE') ?>
+                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </div>
                         <?php endif; ?>
                     </td>
                 </tr>
@@ -101,64 +111,58 @@
     </div>
 </div>
 
-<div class="card">
-    <h2>Edit User</h2>
-    <p class="muted">Update a user's details below. Leave the password blank to keep the current one.</p>
-    <div class="table-scroll">
-    <table class="table">
-        <caption class="sr-only">Edit users</caption>
-        <thead>
-            <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Email</th>
-                <th scope="col">Role</th>
-                <th scope="col">Store</th>
-                <th scope="col">Active</th>
-                <th scope="col">New Password</th>
-                <th scope="col" class="text-right">Save</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($users as $u): ?>
-            <?php $formId = 'edit-user-' . (int) $u['id']; ?>
-            <tr>
-                <td>
-                    <form id="<?= $formId ?>" method="post" action="<?= e(url('/users/' . $u['id'])) ?>">
-                        <?= csrf_field() ?>
-                        <?= method_field('PUT') ?>
-                    </form>
-                    <input type="text" name="name" value="<?= e($u['name']) ?>" class="input-sm" required form="<?= $formId ?>">
-                </td>
-                <td><input type="email" name="email" value="<?= e($u['email']) ?>" class="input-sm" required form="<?= $formId ?>"></td>
-                <td>
-                    <select name="role" class="input-sm" form="<?= $formId ?>">
-                        <option value="cashier" <?= $u['role'] === 'cashier' ? 'selected' : '' ?>>Cashier</option>
-                        <option value="manager" <?= $u['role'] === 'manager' ? 'selected' : '' ?>>Manager</option>
-                        <option value="admin" <?= $u['role'] === 'admin' ? 'selected' : '' ?>>Admin</option>
+<?= partial('partials.pagination', ['total' => $total, 'page' => $page, 'per_page' => $per_page, 'last_page' => $last_page]) ?>
+
+<dialog id="editUserModal" class="edit-modal" aria-labelledby="editUserTitle">
+    <div class="edit-modal-content">
+        <div class="edit-modal-header">
+            <h2 id="editUserTitle">Edit User</h2>
+            <button type="button" id="closeEditUserModal" class="barcode-modal-close" aria-label="Close modal">&times;</button>
+        </div>
+        <form id="editUserForm" method="post" action="">
+            <?= csrf_field() ?>
+            <?= method_field('PUT') ?>
+            <div class="form-group">
+                <label for="edit_user_name">Name <span class="req">*</span></label>
+                <input type="text" id="edit_user_name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="edit_user_email">Email <span class="req">*</span></label>
+                <input type="email" id="edit_user_email" name="email" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="edit_user_role">Role <span class="req">*</span></label>
+                    <select id="edit_user_role" name="role">
+                        <option value="cashier">Cashier</option>
+                        <option value="manager">Manager</option>
+                        <option value="admin">Admin</option>
                     </select>
-                </td>
-                <td>
-                    <select name="store_id" class="input-sm" form="<?= $formId ?>">
+                </div>
+                <div class="form-group">
+                    <label for="edit_user_store">Store</label>
+                    <select id="edit_user_store" name="store_id">
                         <option value="">-- None --</option>
                         <?php foreach ($stores as $s): ?>
-                            <option value="<?= (int) $s['id'] ?>" <?= (int) $u['store_id'] === (int) $s['id'] ? 'selected' : '' ?>><?= e($s['name']) ?></option>
+                            <option value="<?= (int) $s['id'] ?>"><?= e($s['name']) ?></option>
                         <?php endforeach; ?>
                     </select>
-                </td>
-                <td><input type="checkbox" name="is_active" value="1" <?= $u['is_active'] ? 'checked' : '' ?> form="<?= $formId ?>"></td>
-                <td><input type="password" name="password" class="input-sm" placeholder="Leave blank to keep" autocomplete="new-password" form="<?= $formId ?>"></td>
-                <td class="text-right">
-                    <?php if ((int) $u['id'] !== (int) auth_id()): ?>
-                        <button type="submit" class="btn btn-sm" form="<?= $formId ?>">Save</button>
-                    <?php else: ?>
-                        <span class="muted">(you)</span>
-                    <?php endif; ?>
-                </td>
-            </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="edit_user_password">New Password</label>
+                <input type="password" id="edit_user_password" name="password" minlength="6" placeholder="Leave blank to keep current" autocomplete="new-password">
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="edit_user_active" name="is_active" value="1">
+                    <span>Account active</span>
+                </label>
+            </div>
+            <div class="confirm-actions">
+                <button type="button" id="cancelEditUserModal" class="btn">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+        </form>
     </div>
-</div>
-
-<?= partial('partials.pagination', ['total' => $total, 'page' => $page, 'per_page' => $per_page, 'last_page' => $last_page]) ?>
+</dialog>

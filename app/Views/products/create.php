@@ -27,8 +27,8 @@
             </div>
             <div class="form-group">
                 <label for="barcode">Barcode</label>
-                <div style="display: flex; gap: 0.5rem; align-items: center;">
-                    <input type="text" id="barcode" name="barcode" value="<?= e(old('barcode')) ?>" style="flex: 1;">
+                <div class="input-with-action">
+                    <input type="text" id="barcode" name="barcode" value="<?= e(old('barcode')) ?>">
                     <button type="button" class="btn btn-sm btn-barcode-scan" data-target="#barcode" title="Scan with camera">📷 Scan</button>
                 </div>
                 <?= field_error('barcode') ?>

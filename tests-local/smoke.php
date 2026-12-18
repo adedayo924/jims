@@ -59,6 +59,7 @@ section('Environment');
 check('PHP >= 8.1', version_compare(PHP_VERSION, '8.1.0', '>='));
 check('PDO MySQL driver loaded', extension_loaded('pdo_mysql'));
 check('Application installed', is_installed(), 'Run install.php first');
+check('flash_info helper defined', function_exists('flash_info'));
 
 section('Database');
 try {
@@ -111,6 +112,7 @@ $expectedTables = [
     'distributors', 'commissions', 'commission_payments', 'stock_movements',
     'sale_returns', 'sale_return_items', 'cash_shifts', 'cash_movements',
     'purchase_payments', 'customer_payments', 'audit_logs', 'login_attempts',
+    'report_presets',
 ];
 $existing = array_map('strtolower', Database::pdo()->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN));
 foreach ($expectedTables as $table) {
@@ -574,7 +576,7 @@ $views = [
     'expenses.index', 'reports.index', 'reports.commissions', 'settings.index', 'users.index',
     'distributors.index', 'customers.edit', 'suppliers.edit', 'returns.index', 'returns.show',
     'shifts.index', 'shifts.show', 'profile.index', 'auth.two-factor', 'auth.recovery-codes',
-    'partials.barcode-scanner-modal',
+    'partials.barcode-scanner-modal', 'warehouses.index', 'report-presets.index', 'audit-logs.index',
 ];
 foreach ($views as $view) {
     $file = VIEW_PATH . '/' . str_replace('.', '/', $view) . '.php';
@@ -599,8 +601,10 @@ $controllers = [
     App\Controllers\DistributorController::class => ['index', 'store', 'update', 'destroy', 'recordPayment'],
     App\Controllers\ExpenseController::class => ['index', 'store'],
     App\Controllers\ReportController::class => ['index', 'export', 'commissions', 'commissionsExport'],
-    App\Controllers\SettingController::class => ['index', 'update'],
+    App\Controllers\SettingController::class => ['index', 'update', 'twoFaSetup', 'twoFaVerify', 'twoFaRecoveryCodes'],
     App\Controllers\UserController::class => ['index', 'store', 'update', 'destroy'],
+    App\Controllers\WarehouseController::class => ['index', 'store', 'update', 'destroy'],
+    App\Controllers\ReportPresetsController::class => ['index', 'store', 'destroy'],
 ];
 foreach ($controllers as $class => $methods) {
     check("Controller exists: $class", class_exists($class));
