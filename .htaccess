@@ -1,0 +1,15 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Never serve application internals directly
+    RewriteRule ^app(/|$) - [F,L]
+    RewriteRule ^tests-local(/|$) - [F,L]
+    RewriteRule ^migrate\.php$ - [F,L]
+
+    # Front controller (pretty URLs)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
