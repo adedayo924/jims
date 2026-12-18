@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="jims-fav-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="55%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </linearGradient>
+    <linearGradient id="jims-fav-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .fav-ring { stroke: #ffffff; stroke-opacity: 0.22; }
+    @media (prefers-color-scheme: dark) {
+      .fav-ring { stroke: #ddd6fe; stroke-opacity: 0.45; }
+    }
+  </style>
+  <rect x="0" y="0" width="64" height="64" rx="16" fill="url(#jims-fav-bg)"/>
+  <rect class="fav-ring" x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke-width="2"/>
+  <rect x="17" y="13.25" width="8" height="8" rx="2.5" fill="url(#jims-fav-accent)"/>
+  <path d="M 33 17.25 H 42.5 V 37 A 10 10 0 0 1 22.5 37" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
