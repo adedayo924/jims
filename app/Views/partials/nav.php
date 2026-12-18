@@ -97,6 +97,10 @@ $isSettingsActive = str_starts_with($path, '/settings') || str_starts_with($path
                     <strong>Commission Reports</strong>
                     <span class="item-desc">Distributor commissions ledger</span>
                 </a>
+                <a href="<?= e(url('/report-presets')) ?>" class="dropdown-item <?= str_starts_with($path, '/report-presets') ? 'active' : '' ?>" role="menuitem">
+                    <strong>Report Presets</strong>
+                    <span class="item-desc">Saved inventory & report filters</span>
+                </a>
                 <a href="<?= e(url('/audit-logs')) ?>" class="dropdown-item <?= str_starts_with($path, '/audit-logs') ? 'active' : '' ?>" role="menuitem">
                     <strong>Audit Logs</strong>
                     <span class="item-desc">System security & activity trail</span>

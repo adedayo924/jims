@@ -39,6 +39,7 @@ $path = App\Core\Request::capture()->path();
             <a href="<?= e(url('/expenses')) ?>" class="mobile-nav-link <?= str_starts_with($path, '/expenses') ? 'active' : '' ?>">Expenses</a>
             <a href="<?= e(url('/reports')) ?>" class="mobile-nav-link <?= $path === '/reports' ? 'active' : '' ?>">Sales Reports</a>
             <a href="<?= e(url('/reports/commissions')) ?>" class="mobile-nav-link <?= str_starts_with($path, '/reports/commissions') ? 'active' : '' ?>">Commissions</a>
+            <a href="<?= e(url('/report-presets')) ?>" class="mobile-nav-link <?= str_starts_with($path, '/report-presets') ? 'active' : '' ?>">Report Presets</a>
             <a href="<?= e(url('/audit-logs')) ?>" class="mobile-nav-link <?= str_starts_with($path, '/audit-logs') ? 'active' : '' ?>">Audit Logs</a>
         </div>
 

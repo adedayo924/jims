@@ -311,28 +311,77 @@
         }
     }
 
-    function startCamera() {
+    function getVideoConstraints(level) {
+        if (level === 0) {
+            if (availableCameras.length > 1 && availableCameras[currentCameraIndex]) {
+                return {
+                    audio: false,
+                    video: {
+                        deviceId: { exact: availableCameras[currentCameraIndex].deviceId },
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    }
+                };
+            }
+            return {
+                audio: false,
+                video: {
+                    facingMode: { ideal: facingMode },
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 }
+                }
+            };
+        }
+
+        if (level === 1) {
+            if (availableCameras.length > 1 && availableCameras[currentCameraIndex]) {
+                return {
+                    audio: false,
+                    video: { deviceId: { ideal: availableCameras[currentCameraIndex].deviceId } }
+                };
+            }
+            return {
+                audio: false,
+                video: { facingMode: { ideal: facingMode } }
+            };
+        }
+
+        return {
+            audio: false,
+            video: true
+        };
+    }
+
+    function formatCameraError(err) {
+        var name = err && err.name ? err.name : '';
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+            return 'Camera permission was denied. Allow camera access in browser settings or enter code manually below.';
+        }
+        if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+            return 'No camera detected on this device. Enter code manually below.';
+        }
+        if (name === 'NotReadableError' || name === 'TrackStartError') {
+            return 'Camera is currently in use by another app. Close it and try again, or enter code manually.';
+        }
+        if (name === 'SecurityError') {
+            return 'Camera blocked by browser security or Permissions-Policy. Ensure HTTPS is active.';
+        }
+        return 'Camera unavailable (' + (name || 'unknown error') + '). Enter code manually below.';
+    }
+
+    function startCamera(fallbackLevel) {
+        var level = typeof fallbackLevel === 'number' ? fallbackLevel : 0;
+
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
             if (statusEl) {
-                statusEl.textContent = 'Camera not supported in this browser. Please use manual entry.';
+                statusEl.textContent = window.isSecureContext === false
+                    ? 'Camera requires HTTPS (secure connection). Open via HTTPS or enter code manually below.'
+                    : 'Camera not supported in this browser. Please use manual entry.';
             }
             return;
         }
 
-        var constraints = {
-            audio: false,
-            video: {
-                facingMode: { ideal: facingMode },
-                width: { ideal: 1280 },
-                height: { ideal: 720 }
-            }
-        };
-
-        if (availableCameras.length > 1 && availableCameras[currentCameraIndex]) {
-            constraints.video = {
-                deviceId: { exact: availableCameras[currentCameraIndex].deviceId }
-            };
-        }
+        var constraints = getVideoConstraints(level);
 
         if (statusEl) {
             statusEl.textContent = 'Starting camera...';
@@ -340,11 +389,19 @@
 
         navigator.mediaDevices.getUserMedia(constraints)
             .then(function (mediaStream) {
+                if (!modal || !modal.open) {
+                    mediaStream.getTracks().forEach(function (t) { t.stop(); });
+                    return;
+                }
+
                 stream = mediaStream;
                 if (!video) { return; }
                 video.srcObject = stream;
                 video.setAttribute('playsinline', 'true');
-                video.play();
+                var playPromise = video.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(function () { });
+                }
 
                 currentTrack = stream.getVideoTracks()[0];
                 checkTorchCapability(currentTrack);
@@ -358,9 +415,22 @@
                 requestAnimationFrame(scanLoop);
             })
             .catch(function (err) {
+                var name = err && err.name ? err.name : '';
+                var canRetry = level < 2 && (
+                    name === 'OverconstrainedError' ||
+                    name === 'ConstraintNotSatisfiedError' ||
+                    name === 'NotFoundError' ||
+                    name === 'AbortError'
+                );
+
+                if (canRetry) {
+                    startCamera(level + 1);
+                    return;
+                }
+
                 console.warn('Camera access error:', err);
                 if (statusEl) {
-                    statusEl.textContent = 'Camera access denied or unavailable. Enter code manually below.';
+                    statusEl.textContent = formatCameraError(err);
                 }
             });
     }
@@ -396,9 +466,18 @@
     }
 
     function enumerateCameras() {
-        if (!navigator.mediaDevices.enumerateDevices) { return; }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) { return; }
         navigator.mediaDevices.enumerateDevices().then(function (devices) {
             availableCameras = devices.filter(function (d) { return d.kind === 'videoinput'; });
+            if (currentTrack && typeof currentTrack.getSettings === 'function') {
+                var activeDeviceId = currentTrack.getSettings().deviceId;
+                if (activeDeviceId) {
+                    var idx = availableCameras.findIndex(function (d) { return d.deviceId === activeDeviceId; });
+                    if (idx !== -1) {
+                        currentCameraIndex = idx;
+                    }
+                }
+            }
             if (switchCamBtn) {
                 switchCamBtn.style.display = availableCameras.length > 1 ? 'inline-flex' : 'none';
             }

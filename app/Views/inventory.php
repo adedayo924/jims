@@ -107,21 +107,22 @@ $isManager = in_array(auth_role(), ['admin', 'manager'], true);
 <?php endif; ?>
 
 <div class="filter-bar">
-    <form method="get" action="<?= e(url('/inventory')) ?>" class="filter-bar-inner">
+    <form method="get" action="<?= e(url('/inventory')) ?>" class="filter-bar-search">
         <input type="hidden" name="filter" value="<?= e($filter) ?>">
         <input type="search" name="search" value="<?= e($search) ?>" placeholder="Search by name, SKU or barcode...">
         <button type="submit" class="btn btn-primary">Search</button>
         <a href="<?= e(url('/inventory')) ?>" class="btn">Reset</a>
     </form>
     <?php if ($isManager): ?>
-    <div class="preset-save">
-        <form method="post" action="<?= e(url('/report-presets')) ?>" style="display:inline;">
-            <?= csrf_field() ?>
-            <input type="hidden" name="filter_type" value="<?= e($filter) ?>">
-            <input type="hidden" name="search_term" value="<?= e($search) ?>">
-            <button type="submit" class="btn btn-sm btn-outline" title="Save current filter as preset">Save Preset</button>
-        </form>
-    </div>
+    <form method="post" action="<?= e(url('/report-presets')) ?>" class="filter-bar-preset">
+        <?= csrf_field() ?>
+        <input type="hidden" name="filter_type" value="<?= e($filter) ?>">
+        <input type="hidden" name="search_term" value="<?= e($search) ?>">
+        <label class="sr-only" for="quickPresetName">Preset name</label>
+        <input type="text" id="quickPresetName" name="name" class="preset-name-input" maxlength="191" placeholder="Preset name..." required>
+        <button type="submit" class="btn btn-sm" title="Save current filter as preset">Save Preset</button>
+        <a href="<?= e(url('/report-presets')) ?>" class="btn btn-sm" title="Manage saved presets">Presets</a>
+    </form>
     <?php endif; ?>
 </div>
 

@@ -254,6 +254,11 @@ function flash_success(string $message): void
     Session::flash('success', $message);
 }
 
+function flash_info(string $message): void
+{
+    Session::flash('info', $message);
+}
+
 function flash_warning(string $message): void
 {
     Session::flash('warning', $message);

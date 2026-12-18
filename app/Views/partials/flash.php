@@ -5,6 +5,9 @@ $dismiss = '<button type="button" class="flash-close" data-dismiss="flash" aria-
 <?php if (!empty($flashes['success'])): ?>
     <div class="flash flash-success" role="status"><span><?= e($flashes['success']) ?></span><?= $dismiss ?></div>
 <?php endif; ?>
+<?php if (!empty($flashes['info'])): ?>
+    <div class="flash flash-info" role="status"><span><?= e($flashes['info']) ?></span><?= $dismiss ?></div>
+<?php endif; ?>
 <?php if (!empty($flashes['warning'])): ?>
     <div class="flash flash-warning" role="alert"><span><?= e($flashes['warning']) ?></span><?= $dismiss ?></div>
 <?php endif; ?>

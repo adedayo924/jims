@@ -1585,6 +1585,29 @@ a:hover {
     min-width: 240px;
 }
 
+.filter-bar-search {
+    display: flex;
+    flex: 1 1 320px;
+    gap: 0.65rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.filter-bar-preset {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.filter-bar .preset-name-input {
+    width: 170px;
+    min-width: 140px;
+    min-height: 34px;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.84rem;
+}
+
 .filter-item {
     display: flex;
     flex-direction: column;
@@ -1660,6 +1683,12 @@ a:hover {
     background: var(--green-bg);
     color: var(--green-dark);
     border: 1px solid var(--green-border);
+}
+
+.flash-info {
+    background: var(--blue-bg);
+    color: var(--blue-dark);
+    border: 1px solid var(--blue-border);
 }
 
 .flash-error {
@@ -2833,9 +2862,15 @@ a:hover {
 
     .filter-bar input[type="search"],
     .filter-bar select,
-    .filter-bar input[type="date"] {
+    .filter-bar input[type="date"],
+    .filter-bar .preset-name-input {
         width: 100% !important;
         min-width: 0 !important;
+    }
+
+    .filter-bar-search,
+    .filter-bar-preset {
+        width: 100%;
     }
 
     .filter-item {
