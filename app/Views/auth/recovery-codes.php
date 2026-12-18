@@ -2,7 +2,7 @@
 /** @var array<string> $codes */
 /** @var string $returnUrl */
 /** @var array<string, mixed>|null $user */
-$appName = (string) config('app.name', 'JIMS');
+$appName = (string) config('app.name', 'Jeilo IMS');
 $userEmail = (string) ($user['email'] ?? auth_user()['email'] ?? 'User');
 ?>
 <div class="page-head">
@@ -103,7 +103,7 @@ $userEmail = (string) ($user['email'] ?? auth_user()['email'] ?? 'User');
             var url = URL.createObjectURL(blob);
             var a = document.createElement('a');
             a.href = url;
-            a.download = 'jims-backup-recovery-codes.txt';
+            a.download = 'jeilo-ims-backup-recovery-codes.txt';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);

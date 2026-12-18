@@ -52,7 +52,7 @@ function section(string $name): void
     echo "\n== $name ==\n";
 }
 
-echo "JIMS - CLI smoke test\n";
+echo "Jeilo IMS - CLI smoke test\n";
 echo 'PHP ' . PHP_VERSION . "\n";
 
 section('Environment');

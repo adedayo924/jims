@@ -221,7 +221,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_GET['action'] ?? '') 
             // 6. Write the configuration file
             $config = [
                 'app' => [
-                    'name' => trim((string) $input['store_name']) ?: 'JIMS',
+                    'name' => trim((string) $input['store_name']) ?: 'Jeilo IMS',
                     'debug' => false,
                     'installed' => true,
                 ],
@@ -233,7 +233,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_GET['action'] ?? '') 
                     'password' => $password,
                 ],
                 'session' => [
-                    'name' => 'jims_session',
+                    'name' => 'jeilo_ims_session',
                 ],
             ];
 
@@ -244,7 +244,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_GET['action'] ?? '') 
 
             // 7. Sign the admin in and redirect to dashboard
             App\Core\Auth::login($adminId);
-            flash_success('Installation completed successfully! Welcome to JIMS.');
+            flash_success('Installation completed successfully! Welcome to Jeilo IMS.');
             App\Core\Response::redirect('/dashboard');
         } catch (\Throwable $e) {
             $errors['install'] = 'Installation failed: ' . $e->getMessage();
@@ -266,9 +266,9 @@ $currencies = [
 $prefill = [
     'db_host' => $old['db_host'] ?? (string) config('db.host', '127.0.0.1'),
     'db_port' => $old['db_port'] ?? (string) config('db.port', '3306'),
-    'db_database' => $old['db_database'] ?? (string) config('db.database', 'jims'),
+    'db_database' => $old['db_database'] ?? (string) config('db.database', 'jeilo_ims'),
     'db_username' => $old['db_username'] ?? (string) config('db.username', 'root'),
-    'store_name' => $old['store_name'] ?? (string) ($currentStore['name'] ?? config('app.name', 'JIMS')),
+    'store_name' => $old['store_name'] ?? (string) ($currentStore['name'] ?? config('app.name', 'Jeilo IMS')),
     'store_code' => $old['store_code'] ?? (string) ($currentStore['code'] ?? 'DMF'),
     'store_currency' => $old['store_currency'] ?? (string) ($currentStore['currency'] ?? 'NGN'),
     'store_currency_symbol' => $old['store_currency_symbol'] ?? (string) ($currentStore['currency_symbol'] ?? '₦'),
@@ -276,10 +276,10 @@ $prefill = [
     'store_email' => $old['store_email'] ?? (string) ($currentStore['email'] ?? ''),
     'store_address' => $old['store_address'] ?? (string) ($currentStore['address'] ?? ''),
     'admin_name' => $old['admin_name'] ?? 'Administrator',
-    'admin_email' => $old['admin_email'] ?? 'admin@jims.com',
+    'admin_email' => $old['admin_email'] ?? 'admin@jeiloims.com',
 ];
 
-$appName = (string) config('app.name', 'JIMS');
+$appName = (string) config('app.name', 'Jeilo IMS');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -601,7 +601,7 @@ $appName = (string) config('app.name', 'JIMS');
             var submitBtn = document.getElementById('submitInstallBtn');
             if (submitBtn) {
                 submitBtn.disabled = true;
-                submitBtn.textContent = 'Installing JIMS... Please wait';
+                submitBtn.textContent = 'Installing Jeilo IMS... Please wait';
             }
         });
     }

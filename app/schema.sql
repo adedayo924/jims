@@ -1,5 +1,5 @@
 -- =====================================================================
--- JIMS - MySQL schema
+-- Jeilo IMS - MySQL schema
 -- Engine: InnoDB, charset utf8mb4 (InfinityFree compatible)
 -- =====================================================================
 

@@ -161,7 +161,7 @@ $quickChips = match (true) {
 <dialog class="receipt-modal" id="receiptModal" aria-labelledby="receiptHeading">
     <div class="receipt-content">
         <div class="receipt-header">
-            <h2 id="receiptHeading"><?= e($store['name'] ?? 'JIMS') ?></h2>
+            <h2 id="receiptHeading"><?= e($store['name'] ?? 'Jeilo IMS') ?></h2>
             <?php if (!empty($store['address'])): ?><p><?= e($store['address']) ?></p><?php endif; ?>
             <?php if (!empty($store['phone'])): ?><p><?= e($store['phone']) ?></p><?php endif; ?>
             <p class="receipt-title">SALES RECEIPT</p>

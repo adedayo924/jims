@@ -1,5 +1,5 @@
 /* ============================================================
-   JIMS - front-end behaviour
+   Jeilo IMS - front-end behaviour
    ============================================================ */
 (function () {
     'use strict';
@@ -290,8 +290,8 @@
         var holdCartBtn = document.getElementById('holdCartBtn');
         var heldCartsBar = document.getElementById('heldCartsBar');
         var selectedCategoryId = 0;
-        var FAV_KEY = 'jims_pos_favourites';
-        var HELD_KEY = 'jims_pos_held';
+        var FAV_KEY = 'jeilo_ims_pos_favourites';
+        var HELD_KEY = 'jeilo_ims_pos_held';
         var favourites = loadFavourites();
         var heldCarts = loadHeldCarts();
         var splitMode = false;
@@ -948,7 +948,7 @@
                 + '.f{text-align:center;margin-top:12px;padding-top:8px;border-top:1px dashed #000;font-style:italic;font-size:11px;}'
                 + '@media print{body{width:58mm!important;}}'
                 + '</style></head><body>'
-                + '<div class="h"><h2>' + escapeHtml(store.name || 'JIMS') + '</h2>'
+                + '<div class="h"><h2>' + escapeHtml(store.name || 'Jeilo IMS') + '</h2>'
                 + (store.address ? '<p>' + escapeHtml(store.address) + '</p>' : '')
                 + (store.phone ? '<p>' + escapeHtml(store.phone) + '</p>' : '')
                 + '<p><strong>SALES RECEIPT</strong></p></div>'

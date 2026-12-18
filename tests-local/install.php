@@ -24,7 +24,7 @@ use App\Core\Database;
 $args = array_slice($argv, 1);
 $host = $args[0] ?? '127.0.0.1';
 $port = $args[1] ?? '3306';
-$database = $args[2] ?? 'jims';
+$database = $args[2] ?? 'jeilo_ims';
 $username = $args[3] ?? 'root';
 $password = $args[4] ?? '';
 
@@ -33,10 +33,10 @@ if (is_installed()) {
     exit(0);
 }
 
-$storeName = 'JIMS';
-$storeCode = 'JIMS';
+$storeName = 'Jeilo IMS';
+$storeCode = 'JEILO';
 $adminName = 'Administrator';
-$adminEmail = 'admin@jims.com';
+$adminEmail = 'admin@jeiloims.com';
 $adminPass = 'password';
 
 try {
@@ -72,7 +72,7 @@ try {
 
     $config = [
         'app' => [
-            'name' => 'JIMS',
+            'name' => 'Jeilo IMS',
             'debug' => false,
             'installed' => true,
         ],
@@ -84,7 +84,7 @@ try {
             'password' => $password,
         ],
         'session' => [
-            'name' => 'jims_session',
+            'name' => 'jeilo_ims_session',
         ],
     ];
     $content = "<?php\n\ndeclare(strict_types=1);\n\nreturn " . var_export($config, true) . ";\n";

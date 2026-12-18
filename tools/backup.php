@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /*
 |--------------------------------------------------------------------------
-| JIMS database backup
+| Jeilo IMS database backup
 |--------------------------------------------------------------------------
 | Usage: php tools/backup.php [output-directory]
 | Default output directory: backups/
@@ -39,7 +39,7 @@ if ($fp === false) {
     exit(1);
 }
 
-fwrite($fp, "-- JIMS database backup\n");
+fwrite($fp, "-- Jeilo IMS database backup\n");
 fwrite($fp, "-- Generated: " . date('Y-m-d H:i:s') . "\n");
 fwrite($fp, "-- Database: " . config('db.database', 'unknown') . "\n\n");
 

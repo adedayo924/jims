@@ -5,7 +5,7 @@ declare(strict_types=1);
 return array (
   'app' => 
   array (
-    'name' => 'JIMS',
+    'name' => 'Jeilo IMS',
     'debug' => false,
     'installed' => true,
   ),
@@ -19,6 +19,6 @@ return array (
   ),
   'session' => 
   array (
-    'name' => 'jims_session',
+    'name' => 'jeilo_ims_session',
   ),
 );

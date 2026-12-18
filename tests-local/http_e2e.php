@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /*
 |--------------------------------------------------------------------------
-| JIMS HTTP end-to-end smoke
+| Jeilo IMS HTTP end-to-end smoke
 |--------------------------------------------------------------------------
 | Starts the PHP built-in server, logs a cashier in through real HTTP,
 | and exercises the POS, sales, returns, shifts and protected-route guards.
@@ -31,7 +31,7 @@ function check(string $name, bool $ok, string $detail = ''): void
     }
 }
 
-echo "JIMS - HTTP E2E smoke\n";
+echo "Jeilo IMS - HTTP E2E smoke\n";
 echo 'PHP ' . PHP_VERSION . "\n";
 
 Database::connect(
@@ -152,7 +152,7 @@ function tokenFromBody(string $body, string $pattern = '/name="_token"[^>]*value
     return null;
 }
 
-$cookieJar = sys_get_temp_dir() . '/jims_e2e_' . time() . '.txt';
+$cookieJar = sys_get_temp_dir() . '/jeilo_ims_e2e_' . time() . '.txt';
 @unlink($cookieJar);
 
 try {

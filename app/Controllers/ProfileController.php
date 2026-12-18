@@ -25,7 +25,7 @@ class ProfileController
             'user' => $user,
             'setupSecret' => $setupSecret,
             'setupUri' => $setupSecret !== ''
-                ? Totp::provisioningUri($setupSecret, (string) $user['email'], (string) config('app.name', 'JIMS'))
+                ? Totp::provisioningUri($setupSecret, (string) $user['email'], (string) config('app.name', 'Jeilo IMS'))
                 : '',
             'recoveryCount' => TwoFactorRecovery::countRemaining($user['two_factor_recovery_codes'] ?? null),
         ]);

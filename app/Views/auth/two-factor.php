@@ -1,5 +1,5 @@
 <?php
-$appName = (string) config('app.name', 'JIMS');
+$appName = (string) config('app.name', 'Jeilo IMS');
 $pending = App\Core\Auth::pendingTwoFactorUser();
 ?>
 <div class="login-wrap">

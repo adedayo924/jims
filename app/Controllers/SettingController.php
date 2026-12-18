@@ -107,7 +107,7 @@ class SettingController
         $provisioningUri = Totp::provisioningUri(
             $secret,
             (string) ($user['email'] ?? $user['name'] ?? 'User'),
-            (string) config('app.name', 'JIMS')
+            (string) config('app.name', 'Jeilo IMS')
         );
 
         return view('settings.two-fa-setup', [

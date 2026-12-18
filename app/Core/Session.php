@@ -62,7 +62,7 @@ class Session
      */
     public static function bootstrap(): void
     {
-        static::start(config('session.name', 'jims_session'));
+        static::start(config('session.name', 'jeilo_ims_session'));
 
         if (isset($_SESSION['_flash_next'])) {
             $_SESSION['_flash_now'] = $_SESSION['_flash_next'];

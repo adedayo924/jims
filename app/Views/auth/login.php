@@ -1,4 +1,4 @@
-<?php $appName = (string) config('app.name', 'JIMS'); ?>
+<?php $appName = (string) config('app.name', 'Jeilo IMS'); ?>
 <div class="login-wrap">
     <div class="login-card">
         <div class="login-brand">

@@ -2,7 +2,7 @@
 /** @var string $content */
 $user = auth_user();
 $store = current_store();
-$storeName = $store['name'] ?? 'JIMS';
+$storeName = $store['name'] ?? 'Jeilo IMS';
 $symbol = $store['currency_symbol'] ?? '₦';
 $posLayout = !empty($posLayout);
 ?>

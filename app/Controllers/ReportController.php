@@ -193,7 +193,7 @@ class ReportController
             $profit = $totalSales - $totalCogs - $totalExpenses;
 
             // Summary section
-            fputcsv($handle, ['JIMS - SALES REPORT'], ',', '"', "\\");
+            fputcsv($handle, ['JEILO IMS - SALES REPORT'], ',', '"', "\\");
             fputcsv($handle, ['Period:', $dateFrom . ' to ' . $dateTo], ',', '"', "\\");
             fputcsv($handle, [], ',', '"', "\\");
             fputcsv($handle, ['SUMMARY'], ',', '"', "\\");
@@ -385,7 +385,7 @@ class ReportController
             $handle = fopen('php://output', 'w');
             fwrite($handle, "\xEF\xBB\xBF");
 
-            fputcsv($handle, ['JIMS - COMMISSION REPORT'], ',', '"', "\\");
+            fputcsv($handle, ['JEILO IMS - COMMISSION REPORT'], ',', '"', "\\");
             fputcsv($handle, ['Generated:', date('Y-m-d H:i')], ',', '"', "\\");
             fputcsv($handle, [], ',', '"', "\\");
             fputcsv($handle, ['Date', 'Invoice', 'Distributor', 'Product', 'SKU', 'Qty', 'Cost', 'Sell', 'Profit/Unit', 'Rate %', 'Commission', 'Paid', 'Balance', 'Status'], ',', '"', "\\");

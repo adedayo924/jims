@@ -6,7 +6,7 @@
 <div class="page-head">
     <div>
         <h1>Two-Factor Authentication Setup</h1>
-        <p class="muted">Add an extra layer of security to your JIMS account.</p>
+        <p class="muted">Add an extra layer of security to your Jeilo IMS account.</p>
     </div>
 </div>
 
@@ -35,7 +35,7 @@
                     <input type="text" id="secretInput" value="<?= e($secret) ?>" readonly class="mono-input">
                     <button type="button" class="btn btn-sm" id="copyBtn">Copy</button>
                 </div>
-                <small class="hint">In your authenticator app, choose "Enter setup key", name it <code><?= e($user['email'] ?? 'JIMS') ?></code>, and paste this key.</small>
+                <small class="hint">In your authenticator app, choose "Enter setup key", name it <code><?= e($user['email'] ?? 'Jeilo IMS') ?></code>, and paste this key.</small>
             </div>
 
             <div class="form-group mt-2">

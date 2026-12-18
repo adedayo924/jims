@@ -32,7 +32,7 @@ $canReturn = $sale['status'] === 'completed';
 <div class="invoice-card">
     <div class="invoice-head">
         <div>
-            <h2><?= e($store['name'] ?? 'JIMS') ?></h2>
+            <h2><?= e($store['name'] ?? 'Jeilo IMS') ?></h2>
             <?php if (!empty($store['address'])): ?><p><?= e($store['address']) ?></p><?php endif; ?>
             <?php if (!empty($store['phone'])): ?><p><?= e($store['phone']) ?></p><?php endif; ?>
         </div>
