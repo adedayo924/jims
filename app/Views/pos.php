@@ -20,7 +20,6 @@ $symbol = $store['currency_symbol'] ?? '₦';
             <label class="sr-only" for="posSearch">Search products</label>
             <input type="search" id="posSearch" class="search" placeholder="Search products by name, SKU or barcode..." autocomplete="off">
             <span class="pos-count muted" id="posCount" aria-live="polite"></span>
-            <span class="pos-shortcuts muted">F2 search &middot; F4 customer &middot; F8 complete &middot; F9 clear &middot; Esc close</span>
             <button type="button" class="btn btn-sm pos-barcode" id="posBarcodeBtn" aria-label="Scan barcode" title="Scan with phone camera or barcode reader">📷 Scan</button>
         </div>
         <div class="pos-favourites" id="posFavourites" aria-label="Favourite products"></div>
@@ -29,96 +28,101 @@ $symbol = $store['currency_symbol'] ?? '₦';
         <button type="button" class="btn btn-block" id="posLoadMore" style="display:none;">Load more products</button>
     </section>
 
-    <aside class="pos-cart-pane" id="posCartPane">
+    <aside class="pos-cart-pane pos-pane-hidden" id="posCartPane">
         <div class="cart-head">
             <h2>Current Sale</h2>
             <button type="button" class="btn btn-sm" id="clearCartBtn">Clear</button>
         </div>
 
-        <div class="cart-items" id="cartItems">
-            <div class="empty-cart">No items in cart</div>
-        </div>
-
-        <div class="cart-summary">
-            <div class="summary-row"><span>Subtotal</span><span id="subtotal"><?= e($symbol) ?>0.00</span></div>
-            <div class="summary-row"><span>Discount</span><span id="discountDisplay">-<?= e($symbol) ?>0.00</span></div>
-            <div class="summary-row"><span>Tax</span><span id="tax"><?= e($symbol) ?>0.00</span></div>
-            <div class="summary-row summary-total"><span>Total</span><span id="total"><?= e($symbol) ?>0.00</span></div>
-        </div>
-
-        <div class="payment-section">
-            <div class="form-group">
-                <label for="posCustomer">Customer</label>
-                <select id="posCustomer">
-                    <option value="">Walk-in Customer</option>
-                    <?php foreach ($customers as $cust): ?>
-                        <option value="<?= (int) $cust['id'] ?>" data-credit-limit="<?= e((string) ($cust['credit_limit'] ?? 0)) ?>"><?= e($cust['name']) ?></option>
-                    <?php endforeach; ?>
-                </select>
-                <small class="hint" id="creditHint">Credit sales require a customer with available credit.</small>
-                <div id="creditDetail" class="pos-credit-detail" style="margin-top: 0.5rem; font-size: 0.82rem; color: var(--muted); display:none;"></div>
+        <div class="pos-cart-scroll">
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">No items in cart</div>
             </div>
-            <div class="form-row">
+
+            <div class="cart-summary">
+                <div class="summary-row"><span>Subtotal</span><span id="subtotal"><?= e($symbol) ?>0.00</span></div>
+                <div class="summary-row"><span>Discount</span><span id="discountDisplay">-<?= e($symbol) ?>0.00</span></div>
+                <div class="summary-row"><span>Tax</span><span id="tax"><?= e($symbol) ?>0.00</span></div>
+                <div class="summary-row summary-total"><span>Total</span><span id="total"><?= e($symbol) ?>0.00</span></div>
+            </div>
+
+            <div class="payment-section">
                 <div class="form-group">
-                    <label for="discountType">Discount Type</label>
-                    <select id="discountType">
-                        <option value="none">None</option>
-                        <option value="percent">Percent (%)</option>
-                        <option value="fixed">Fixed Amount</option>
+                    <label for="posCustomer">Customer</label>
+                    <select id="posCustomer">
+                        <option value="">Walk-in Customer</option>
+                        <?php foreach ($customers as $cust): ?>
+                            <option value="<?= (int) $cust['id'] ?>" data-credit-limit="<?= e((string) ($cust['credit_limit'] ?? 0)) ?>"><?= e($cust['name']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <small class="hint" id="creditHint">Credit sales require a customer with available credit.</small>
+                    <div id="creditDetail" class="pos-credit-detail" style="display:none;"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="discountType">Discount Type</label>
+                        <select id="discountType">
+                            <option value="none">None</option>
+                            <option value="percent">Percent (%)</option>
+                            <option value="fixed">Fixed Amount</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="discountValue">Discount Value</label>
+                        <input type="number" id="discountValue" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+                <?php if (!empty($distributors)): ?>
+                <div class="form-group">
+                    <label for="posDistributor">Distributor</label>
+                    <select id="posDistributor">
+                        <option value="">None</option>
+                        <?php foreach ($distributors as $d): ?>
+                            <option value="<?= (int) $d['id'] ?>"><?= e($d['name']) ?><?= !empty($d['code']) ? ' (' . e($d['code']) . ')' : '' ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <?php endif; ?>
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod">
+                        <option value="cash">Cash</option>
+                        <option value="card">Card</option>
+                        <option value="mobile">Mobile Payment</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="credit">Credit (Pay Later)</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="discountValue">Discount Value</label>
-                    <input type="number" id="discountValue" min="0" step="0.01" value="0">
+                    <div class="pos-tender-head">
+                        <label for="amountPaid" id="amountPaidLabel">Amount Tendered</label>
+                        <button type="button" id="exactCashBtn" class="pos-match-btn">Match Total</button>
+                    </div>
+                    <input type="number" id="amountPaid" step="0.01" min="0" placeholder="Amount paid">
+                    <div class="quick-cash-row" id="quickCashRow">
+                        <button type="button" class="quick-cash-chip" data-cash="exact">Exact</button>
+                        <button type="button" class="quick-cash-chip" data-cash="500">+500</button>
+                        <button type="button" class="quick-cash-chip" data-cash="1000">+1,000</button>
+                        <button type="button" class="quick-cash-chip" data-cash="5000">+5,000</button>
+                    </div>
+                </div>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="splitToggle">
+                    Split payment across methods
+                </label>
+                <div id="splitPayments" class="split-payments" style="display:none;">
+                    <div class="split-head">
+                        <span>Method</span>
+                        <span>Amount</span>
+                        <span></span>
+                    </div>
+                    <div id="splitRows"></div>
+                    <button type="button" class="btn btn-sm" id="addSplitBtn">+ Add Payment</button>
                 </div>
             </div>
-            <?php if (!empty($distributors)): ?>
-            <div class="form-group">
-                <label for="posDistributor">Distributor</label>
-                <select id="posDistributor">
-                    <option value="">None</option>
-                    <?php foreach ($distributors as $d): ?>
-                        <option value="<?= (int) $d['id'] ?>"><?= e($d['name']) ?><?= !empty($d['code']) ? ' (' . e($d['code']) . ')' : '' ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-            <?php endif; ?>
-            <div class="form-group">
-                <label for="paymentMethod">Payment Method</label>
-                <select id="paymentMethod">
-                    <option value="cash">Cash</option>
-                    <option value="card">Card</option>
-                    <option value="mobile">Mobile Payment</option>
-                    <option value="bank_transfer">Bank Transfer</option>
-                    <option value="credit">Credit (Pay Later)</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
-                    <label for="amountPaid" id="amountPaidLabel" style="margin-bottom:0;">Amount Tendered</label>
-                    <button type="button" id="exactCashBtn" class="hint" style="background:none; border:none; cursor:pointer; color:var(--brand-700); font-weight:700;">Match Total</button>
-                </div>
-                <input type="number" id="amountPaid" step="0.01" min="0" placeholder="Amount paid">
-                <div class="quick-cash-row" id="quickCashRow">
-                    <button type="button" class="quick-cash-chip" data-cash="exact">Exact</button>
-                    <button type="button" class="quick-cash-chip" data-cash="500">+500</button>
-                    <button type="button" class="quick-cash-chip" data-cash="1000">+1,000</button>
-                    <button type="button" class="quick-cash-chip" data-cash="5000">+5,000</button>
-                </div>
-            </div>
-            <label class="checkbox-label">
-                <input type="checkbox" id="splitToggle">
-                Split payment across methods
-            </label>
-            <div id="splitPayments" class="split-payments" style="display:none;">
-                <div class="split-head">
-                    <span>Method</span>
-                    <span>Amount</span>
-                    <span></span>
-                </div>
-                <div id="splitRows"></div>
-                <button type="button" class="btn btn-sm" id="addSplitBtn">+ Add Payment</button>
-            </div>
+        </div>
+
+        <div class="pos-cart-footer">
             <div class="summary-row" id="dueRow" style="display:none;">
                 <span>Balance Due</span>
                 <span id="due"><?= e($symbol) ?>0.00</span>
@@ -127,10 +131,9 @@ $symbol = $store['currency_symbol'] ?? '₦';
                 <span>Change</span>
                 <span id="change"><?= e($symbol) ?>0.00</span>
             </div>
+            <button type="button" id="completeBtn" class="btn btn-success btn-block btn-lg" disabled>Complete Sale</button>
             <p class="pos-shortcuts muted">F2 search &middot; F4 customer &middot; F8 complete &middot; F9 clear &middot; Esc close</p>
         </div>
-
-        <button type="button" id="completeBtn" class="btn btn-success btn-block btn-lg" disabled>Complete Sale</button>
     </aside>
 </div>
 
