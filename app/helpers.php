@@ -101,6 +101,22 @@ function is_installed(): bool
     return (bool) config('app.installed', false);
 }
 
+/** Is passwordless demo mode enabled for public showcase? */
+function is_demo_mode(): bool
+{
+    if ((bool) config('app.demo', false)) {
+        return true;
+    }
+
+    if (defined('APP_PATH') && is_file(APP_PATH . '/config/demo.enabled')) {
+        return true;
+    }
+
+    $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+
+    return $host === 'jims.infinityfree.io';
+}
+
 /** Redirect to a URL (via Location header) and stop. */
 function redirect(string $path, int $status = 302): never
 {

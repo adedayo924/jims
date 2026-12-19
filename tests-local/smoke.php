@@ -60,6 +60,7 @@ check('PHP >= 8.1', version_compare(PHP_VERSION, '8.1.0', '>='));
 check('PDO MySQL driver loaded', extension_loaded('pdo_mysql'));
 check('Application installed', is_installed(), 'Run install.php first');
 check('flash_info helper defined', function_exists('flash_info'));
+check('is_demo_mode helper defined', function_exists('is_demo_mode'));
 
 section('Database');
 try {
@@ -597,7 +598,7 @@ $controllers = [
     App\Controllers\CashShiftController::class => ['index', 'open', 'show', 'close', 'movement'],
     App\Controllers\SaleReturnController::class => ['index', 'show', 'store'],
     App\Controllers\ProfileController::class => ['index', 'update', 'updatePassword', 'startTwoFactor', 'enableTwoFactor', 'disableTwoFactor'],
-    App\Controllers\AuthController::class => ['showLoginForm', 'login', 'logout', 'showTwoFactorForm', 'verifyTwoFactor', 'cancelTwoFactor'],
+    App\Controllers\AuthController::class => ['showLoginForm', 'demo', 'login', 'logout', 'showTwoFactorForm', 'verifyTwoFactor', 'cancelTwoFactor'],
     App\Controllers\DistributorController::class => ['index', 'store', 'update', 'destroy', 'recordPayment'],
     App\Controllers\ExpenseController::class => ['index', 'store'],
     App\Controllers\ReportController::class => ['index', 'export', 'commissions', 'commissionsExport'],

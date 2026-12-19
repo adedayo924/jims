@@ -45,6 +45,7 @@ $router->get('/', function () {
 |--------------------------------------------------------------------------
 */
 $router->get('/login', [AuthController::class, 'showLoginForm'], ['guest']);
+$router->get('/demo', [AuthController::class, 'demo']);
 $router->post('/login', [AuthController::class, 'login'], ['guest', 'csrf']);
 $router->get('/login/2fa', [AuthController::class, 'showTwoFactorForm'], ['guest']);
 $router->post('/login/2fa', [AuthController::class, 'verifyTwoFactor'], ['guest', 'csrf']);

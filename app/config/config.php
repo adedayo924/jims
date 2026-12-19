@@ -8,6 +8,7 @@ return array (
     'name' => 'Jeilo IMS',
     'debug' => false,
     'installed' => true,
+    'demo' => true,
   ),
   'db' => 
   array (

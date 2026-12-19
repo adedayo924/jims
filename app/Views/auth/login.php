@@ -18,6 +18,10 @@
             </div>
             <button type="submit" class="btn btn-primary btn-block btn-lg">Sign In</button>
         </form>
+        <?php if (is_demo_mode()): ?>
+            <div class="login-demo-divider"><span>or</span></div>
+            <a href="<?= e(url('/demo')) ?>" class="btn btn-demo btn-block btn-lg">Open Live Demo (No Sign-In)</a>
+        <?php endif; ?>
         <p class="login-footer">Authorized personnel only.</p>
     </div>
 </div>

@@ -165,6 +165,13 @@ try {
     $r = curlRequest("$base/sales");
     check('GET /sales redirects unauthenticated users', $r['code'] === 302 && str_starts_with($r['location'], '/login'), "code {$r['code']}");
 
+    // Demo instant entry signs in without manual credentials when demo mode is enabled.
+    $demoJar = sys_get_temp_dir() . '/jeilo_ims_demo_' . time() . '.txt';
+    @unlink($demoJar);
+    $r = curlRequest("$base/demo", 'GET', [], $demoJar);
+    check('GET /demo signs in without manual login', $r['code'] === 302 && (str_starts_with($r['location'], '/dashboard') || str_starts_with($r['location'], '/pos')), "code {$r['code']} loc {$r['location']}");
+    @unlink($demoJar);
+
     // Log in as cashier.
     $r = curlRequest("$base/login", 'GET', [], $cookieJar);
     $loginToken = tokenFromBody($r['body']);
