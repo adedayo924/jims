@@ -264,6 +264,15 @@ try {
     $r = curlRequest("$base/warehouses", 'GET', [], $cookieJar);
     check('GET /warehouses redirects cashier to POS', $r['code'] === 302 && str_starts_with($r['location'], '/pos'), "code {$r['code']} loc {$r['location']}");
 
+    // Copilot text/voice endpoint responds with JSON for authenticated users.
+    $r = curlRequest("$base/copilot/ask", 'POST', [
+        '_token' => $csrf,
+        'message' => 'How do I scan barcodes?',
+        'input_mode' => 'voice',
+    ], $cookieJar, ['Accept: application/json']);
+    $copilotData = json_decode($r['body'], true);
+    check('POST /copilot/ask returns structured JSON response', $r['code'] === 200 && !empty($copilotData['success']) && !empty($copilotData['reply']), "code {$r['code']}");
+
     echo "\nE2E smoke completed\n";
 } finally {
     if (isset($proc) && is_resource($proc)) {

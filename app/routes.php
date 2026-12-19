@@ -14,6 +14,7 @@ use App\Core\Router;
 use App\Controllers\AuditLogController;
 use App\Controllers\AuthController;
 use App\Controllers\CashShiftController;
+use App\Controllers\CopilotController;
 use App\Controllers\DashboardController;
 use App\Controllers\ProfileController;
 use App\Controllers\SaleReturnController;
@@ -245,6 +246,7 @@ $router->put('/users/{id}', [UserController::class, 'update'], ['auth', 'admin',
 $router->delete('/users/{id}', [UserController::class, 'destroy'], ['auth', 'admin', 'csrf']);
 
 $router->get('/audit-logs', [AuditLogController::class, 'index'], ['auth', 'manager']);
+$router->post('/copilot/ask', [CopilotController::class, 'ask'], ['auth', 'csrf']);
 $router->get('/settings/2fa-setup', [SettingController::class, 'twoFaSetup'], ['auth', 'manager']);
 $router->post('/settings/2fa-verify', [SettingController::class, 'twoFaVerify'], ['auth', 'manager', 'csrf']);
 $router->get('/settings/2fa-recovery-codes', [SettingController::class, 'twoFaRecoveryCodes'], ['auth', 'manager']);

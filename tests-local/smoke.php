@@ -576,7 +576,7 @@ $views = [
     'expenses.index', 'reports.index', 'reports.commissions', 'settings.index', 'users.index',
     'distributors.index', 'customers.edit', 'suppliers.edit', 'returns.index', 'returns.show',
     'shifts.index', 'shifts.show', 'profile.index', 'auth.two-factor', 'auth.recovery-codes',
-    'partials.barcode-scanner-modal', 'warehouses.index', 'report-presets.index', 'audit-logs.index',
+    'partials.barcode-scanner-modal', 'partials.copilot-widget', 'warehouses.index', 'report-presets.index', 'audit-logs.index',
 ];
 foreach ($views as $view) {
     $file = VIEW_PATH . '/' . str_replace('.', '/', $view) . '.php';
@@ -605,7 +605,9 @@ $controllers = [
     App\Controllers\UserController::class => ['index', 'store', 'update', 'destroy'],
     App\Controllers\WarehouseController::class => ['index', 'store', 'update', 'destroy'],
     App\Controllers\ReportPresetsController::class => ['index', 'store', 'destroy'],
+    App\Controllers\CopilotController::class => ['ask'],
 ];
+check('Service exists: App\Services\CopilotAgent', class_exists(App\Services\CopilotAgent::class) && method_exists(App\Services\CopilotAgent::class, 'respond'));
 foreach ($controllers as $class => $methods) {
     check("Controller exists: $class", class_exists($class));
     foreach ($methods as $method) {
