@@ -1,0 +1,201 @@
+﻿SKU,Barcode,Name,Category,Brand,Unit,Cost Price,Sell Price,Tax Rate,Commission Rate,Stock,Alert Quantity,Expiry Date,Description,Active
+JEILO-001,6151000004872,Coca-Cola PET 50cl,Beverages,Coca-Cola,Bottle,350,450,7.5,0,32,10,2027-06-30,Beverages - Coca-Cola (Bottle),Yes
+JEILO-002,6151000009747,Coca-Cola Zero 35cl Can,Beverages,Coca-Cola,Can,320,420,7.5,0,39,10,2027-08-20,Beverages - Coca-Cola (Can),Yes
+JEILO-003,6151000014611,Fanta Orange 50cl PET,Beverages,Coca-Cola,Bottle,350,450,7.5,0,46,10,2027-10-12,Beverages - Coca-Cola (Bottle),Yes
+JEILO-004,6151000019487,Sprite Lemon-Lime 50cl PET,Beverages,Coca-Cola,Bottle,350,450,7.5,0,53,10,2027-12-31,Beverages - Coca-Cola (Bottle),Yes
+JEILO-005,6151000024351,Pepsi Cola 50cl PET,Beverages,Pepsi,Bottle,320,420,7.5,5,60,10,2028-02-28,Beverages - Pepsi (Bottle),Yes
+JEILO-006,6151000029226,Mirinda Orange 50cl PET,Beverages,Pepsi,Bottle,320,420,7.5,0,67,10,2028-05-15,Beverages - Pepsi (Bottle),Yes
+JEILO-007,6151000034091,7Up 50cl PET,Beverages,Pepsi,Bottle,320,420,7.5,2.5,74,10,2028-09-30,Beverages - Pepsi (Bottle),Yes
+JEILO-008,6151000038969,Teem Bitter Lemon 50cl,Beverages,Pepsi,Bottle,330,430,7.5,0,81,10,2027-04-15,Beverages - Pepsi (Bottle),Yes
+JEILO-009,6151000043833,Maltina Classic 33cl Can,Beverages,Maltina,Can,480,600,7.5,0,7,12,2027-06-30,Beverages - Maltina (Can),Yes
+JEILO-010,6151000048708,Amstel Malta 33cl Can,Beverages,Amstel,Can,500,650,7.5,5,95,10,2027-08-20,Beverages - Amstel (Can),Yes
+JEILO-011,6151000053573,Malta Guinness 33cl Can,Beverages,Guinness,Can,520,650,7.5,7.5,102,10,2027-10-12,Beverages - Guinness (Can),Yes
+JEILO-012,6151000058448,Chivita Active 1L,Beverages,Chivita,Pack,1450,1800,7.5,0,109,10,2027-12-31,Beverages - Chivita (Pack),Yes
+JEILO-013,6151000063312,Chivita 100% Orange 1L,Beverages,Chivita,Pack,1650,2100,7.5,0,116,10,2028-02-28,Beverages - Chivita (Pack),Yes
+JEILO-014,6151000068188,Hollandia Yoghurt Plain 1L,Beverages,Hollandia,Pack,1900,2400,7.5,2.5,28,10,2026-12-23,Beverages - Hollandia (Pack),Yes
+JEILO-015,6151000073052,Eva Bottled Water 75cl,Beverages,Eva,Bottle,180,250,7.5,5,35,10,2028-09-30,Beverages - Eva (Bottle),Yes
+JEILO-016,6151000077920,Milo Activ-Go Refill 400g,Beverages,Nestle,Sachet,2850,3500,7.5,0,42,10,2027-04-15,Beverages - Nestle (Sachet),Yes
+JEILO-017,6151000082795,Milo Sachet 20g,Beverages,Nestle,Sachet,140,200,7.5,0,49,10,2027-06-30,Beverages - Nestle (Sachet),Yes
+JEILO-018,6151000087660,Bournvita Jar 500g,Beverages,Cadbury,Jar,3100,3800,7.5,0,6,12,2027-08-20,Beverages - Cadbury (Jar),Yes
+JEILO-019,6151000092534,Lipton Yellow Label 25 Bags,Beverages,Lipton,Box,1100,1450,7.5,0,0,10,2027-10-12,Beverages - Lipton (Box),Yes
+JEILO-020,6151000097409,Nescafe 3-in-1 10-Pack,Beverages,Nestle,Pack,1800,2300,7.5,5,70,10,2027-12-31,Beverages - Nestle (Pack),Yes
+JEILO-021,6151000102271,Indomie Chicken 70g,Food & Grains,Indomie,Pack,220,300,0,2.5,77,10,2028-02-28,Food & Grains - Indomie (Pack),Yes
+JEILO-022,6151000107146,Indomie Onion Chicken 70g,Food & Grains,Indomie,Pack,230,300,0,7.5,84,10,2028-05-15,Food & Grains - Indomie (Pack),Yes
+JEILO-023,6151000112010,Indomie Super Pack 120g,Food & Grains,Indomie,Pack,360,450,0,0,91,10,2028-09-30,Food & Grains - Indomie (Pack),Yes
+JEILO-024,6151000116889,Indomie Hungry Man 180g,Food & Grains,Indomie,Pack,520,650,0,0,98,10,2027-04-15,Food & Grains - Indomie (Pack),Yes
+JEILO-025,6151000121753,Indomie Bellefull 280g,Food & Grains,Indomie,Pack,750,950,0,5,105,10,2027-06-30,Food & Grains - Indomie (Pack),Yes
+JEILO-026,6151000126628,Golden Penny Spaghetti 500g,Food & Grains,Golden Penny,Pack,920,1150,0,0,112,10,2027-08-20,Food & Grains - Golden Penny (Pack),Yes
+JEILO-027,6151000131493,Golden Penny Macaroni 500g,Food & Grains,Golden Penny,Pack,920,1150,0,0,5,12,2027-10-12,Food & Grains - Golden Penny (Pack),Yes
+JEILO-028,6151000136368,Golden Penny Semovita 1kg,Food & Grains,Golden Penny,Bag,1650,2000,0,2.5,31,10,2026-11-10,Food & Grains - Golden Penny (Bag),Yes
+JEILO-029,6151000141232,Golden Penny Semovita 2kg,Food & Grains,Golden Penny,Bag,3200,3850,0,0,38,10,2028-02-28,Food & Grains - Golden Penny (Bag),Yes
+JEILO-030,6151000146107,Golden Penny Wheat Meal 1kg,Food & Grains,Golden Penny,Bag,1550,1900,0,5,45,10,2028-05-15,Food & Grains - Golden Penny (Bag),Yes
+JEILO-031,6151000150975,Honeywell Semolina 1kg,Food & Grains,Honeywell,Bag,1600,1950,0,0,52,10,2028-09-30,Food & Grains - Honeywell (Bag),Yes
+JEILO-032,6151000155840,Honeywell Wheat Meal 2kg,Food & Grains,Honeywell,Bag,3100,3750,0,0,59,10,2027-04-15,Food & Grains - Honeywell (Bag),Yes
+JEILO-033,6151000160714,Mama Gold Parboiled Rice 5kg,Food & Grains,Mama Gold,Bag,8500,9800,0,7.5,66,10,2027-06-30,Food & Grains - Mama Gold (Bag),Yes
+JEILO-034,6151000165580,Mama Gold Parboiled Rice 10kg,Food & Grains,Mama Gold,Bag,16800,19200,0,0,73,10,2027-08-20,Food & Grains - Mama Gold (Bag),Yes
+JEILO-035,6151000170454,Royal Stallion Rice 5kg,Food & Grains,Royal Stallion,Bag,8800,10200,0,5,80,10,2027-10-12,Food & Grains - Royal Stallion (Bag),Yes
+JEILO-036,6151000175329,Dangote Refined Sugar 500g,Food & Grains,Dangote,Pack,950,1200,0,0,4,12,2027-12-31,Food & Grains - Dangote (Pack),Yes
+JEILO-037,6151000180194,Dangote Refined Sugar 1kg,Food & Grains,Dangote,Bag,1850,2300,0,0,94,10,2028-02-28,Food & Grains - Dangote (Bag),Yes
+JEILO-038,6151000185069,Dangote Iodized Salt 500g,Food & Grains,Dangote,Sachet,320,450,0,0,0,10,2028-05-15,Food & Grains - Dangote (Sachet),Yes
+JEILO-039,6151000189937,Gino Tomato Paste 70g,Food & Grains,Gino,Sachet,180,250,0,0,108,10,2028-09-30,Food & Grains - Gino (Sachet),Yes
+JEILO-040,6151000194801,Gino Tomato Paste 400g Tin,Food & Grains,Gino,Can,950,1250,0,5,115,10,2027-04-15,Food & Grains - Gino (Can),Yes
+JEILO-041,6151000199677,De Rica Tomato Paste 210g,Food & Grains,De Rica,Can,680,850,0,0,27,10,2027-06-30,Food & Grains - De Rica (Can),Yes
+JEILO-042,6151000204548,Knorr Chicken Cubes Pack,Food & Grains,Knorr,Pack,1100,1400,0,2.5,34,10,2026-12-30,Food & Grains - Knorr (Pack),Yes
+JEILO-043,6151000209413,Maggi Star Cubes Pack,Food & Grains,Maggi,Pack,950,1250,0,0,41,10,2027-10-12,Food & Grains - Maggi (Pack),Yes
+JEILO-044,6151000214288,Golden Penny Garri 1kg,Food & Grains,Golden Penny,Bag,1100,1450,0,7.5,48,10,2027-12-31,Food & Grains - Golden Penny (Bag),Yes
+JEILO-045,6151000219153,Honeywell Noodles Carton 40x70g,Food & Grains,Honeywell,Carton,8400,9800,0,5,3,12,2028-02-28,Food & Grains - Honeywell (Carton),Yes
+JEILO-046,6151000224027,Peak Evaporated Milk 160g,Dairy & Breakfast,Peak,Can,680,850,0,0,62,10,2028-05-15,Dairy & Breakfast - Peak (Can),Yes
+JEILO-047,6151000228896,Peak Milk Refill Pouch 360g,Dairy & Breakfast,Peak,Sachet,3300,4000,0,0,69,10,2028-09-30,Dairy & Breakfast - Peak (Sachet),Yes
+JEILO-048,6151000233760,Peak Milk Tin 400g,Dairy & Breakfast,Peak,Can,3700,4400,0,0,76,10,2027-04-15,Dairy & Breakfast - Peak (Can),Yes
+JEILO-049,6151000238635,Dano Full Cream Milk 350g,Dairy & Breakfast,Dano,Sachet,2800,3450,0,2.5,83,10,2027-06-30,Dairy & Breakfast - Dano (Sachet),Yes
+JEILO-050,6151000243509,Dano Cool Cow Sachet 12g,Dairy & Breakfast,Dano,Sachet,90,140,0,5,90,10,2027-08-20,Dairy & Breakfast - Dano (Sachet),Yes
+JEILO-051,6151000248375,Cowbell Milk Sachet 12g,Dairy & Breakfast,Cowbell,Sachet,95,150,0,0,97,10,2027-10-12,Dairy & Breakfast - Cowbell (Sachet),Yes
+JEILO-052,6151000253249,Cowbell Milk Refill 320g,Dairy & Breakfast,Cowbell,Sachet,2650,3250,0,0,104,10,2027-12-31,Dairy & Breakfast - Cowbell (Sachet),Yes
+JEILO-053,6151000258114,Three Crowns Milk 160g Tin,Dairy & Breakfast,Three Crowns,Can,620,780,0,0,111,10,2028-02-28,Dairy & Breakfast - Three Crowns (Can),Yes
+JEILO-054,6151000262982,Blue Band Margarine 250g,Dairy & Breakfast,Blue Band,Jar,1350,1700,0,0,7,12,2028-05-15,Dairy & Breakfast - Blue Band (Jar),Yes
+JEILO-055,6151000267857,Blue Band Margarine 450g,Dairy & Breakfast,Blue Band,Jar,2300,2850,0,5,30,10,2028-09-30,Dairy & Breakfast - Blue Band (Jar),Yes
+JEILO-056,6151000272721,Kelloggs Corn Flakes 300g,Dairy & Breakfast,Kellogg,Box,2700,3400,0,2.5,37,10,2026-11-28,Dairy & Breakfast - Kellogg (Box),Yes
+JEILO-057,6151000277597,Kelloggs Coco Pops 300g,Dairy & Breakfast,Kellogg,Box,2900,3600,0,0,0,10,2027-06-30,Dairy & Breakfast - Kellogg (Box),Yes
+JEILO-058,6151000282461,Nasco Corn Flakes 350g,Dairy & Breakfast,Nasco,Box,2100,2650,0,0,51,10,2027-08-20,Dairy & Breakfast - Nasco (Box),Yes
+JEILO-059,6151000287336,Quaker White Oats 500g,Dairy & Breakfast,Quaker,Can,2400,3000,0,0,58,10,2027-10-12,Dairy & Breakfast - Quaker (Can),Yes
+JEILO-060,6151000292200,Checkers Custard Vanilla 400g,Dairy & Breakfast,Checkers,Jar,1450,1850,0,5,65,10,2027-12-31,Dairy & Breakfast - Checkers (Jar),Yes
+JEILO-061,6151000297076,Checkers Custard Milk 1kg,Dairy & Breakfast,Checkers,Jar,3300,4100,0,0,72,10,2028-02-28,Dairy & Breakfast - Checkers (Jar),Yes
+JEILO-062,6151000301940,Golden Morn Maize 600g,Dairy & Breakfast,Nestle,Sachet,2850,3500,0,0,79,10,2028-05-15,Dairy & Breakfast - Nestle (Sachet),Yes
+JEILO-063,6151000306815,Golden Morn Maize 300g,Dairy & Breakfast,Nestle,Sachet,1500,1900,0,2.5,6,12,2028-09-30,Dairy & Breakfast - Nestle (Sachet),Yes
+JEILO-064,6151000311680,Nutella Hazelnut Spread 350g,Dairy & Breakfast,Nutella,Jar,4800,5900,0,0,93,10,2027-04-15,Dairy & Breakfast - Nutella (Jar),Yes
+JEILO-065,6151000316555,Bama Mayonnaise 385ml,Dairy & Breakfast,Bama,Jar,2950,3650,0,5,100,10,2027-06-30,Dairy & Breakfast - Bama (Jar),Yes
+JEILO-066,6151000321429,Beloxxi Cream Crackers 240g,Snacks & Biscuits,Beloxxi,Pack,750,950,7.5,7.5,107,10,2027-08-20,Snacks & Biscuits - Beloxxi (Pack),Yes
+JEILO-067,6151000326295,McVities Digestive 250g,Snacks & Biscuits,McVities,Pack,1400,1800,7.5,0,114,10,2027-10-12,Snacks & Biscuits - McVities (Pack),Yes
+JEILO-068,6151000331169,Oreo Vanilla Cookies 133g,Snacks & Biscuits,Oreo,Pack,1100,1450,7.5,0,26,10,2027-12-31,Snacks & Biscuits - Oreo (Pack),Yes
+JEILO-069,6151000336034,Yale Butter Cookies Pack,Snacks & Biscuits,Yale,Pack,450,600,7.5,0,33,10,2028-02-28,Snacks & Biscuits - Yale (Pack),Yes
+JEILO-070,6151000340901,Noreos Chocolate Biscuits,Snacks & Biscuits,Noreos,Pack,220,300,7.5,5,40,10,2027-01-06,Snacks & Biscuits - Noreos (Pack),Yes
+JEILO-071,6151000345777,Minimie Chin Chin 45g,Snacks & Biscuits,Minimie,Sachet,180,250,7.5,0,47,10,2028-09-30,Snacks & Biscuits - Minimie (Sachet),Yes
+JEILO-072,6151000350641,Minimie Chin Chin Jar 350g,Snacks & Biscuits,Minimie,Jar,1450,1850,7.5,0,5,12,2027-04-15,Snacks & Biscuits - Minimie (Jar),Yes
+JEILO-073,6151000355516,Pringles Original 165g,Snacks & Biscuits,Pringles,Can,2900,3600,7.5,0,61,10,2027-06-30,Snacks & Biscuits - Pringles (Can),Yes
+JEILO-074,6151000360381,Pringles Sour Cream 165g,Snacks & Biscuits,Pringles,Can,2950,3650,7.5,0,68,10,2027-08-20,Snacks & Biscuits - Pringles (Can),Yes
+JEILO-075,6151000365256,Cheese Balls Snack Pack,Snacks & Biscuits,Minimie,Sachet,200,280,7.5,5,75,10,2027-10-12,Snacks & Biscuits - Minimie (Sachet),Yes
+JEILO-076,6151000370120,Plantain Chips Salted 80g,Snacks & Biscuits,FarmFresh,Pack,350,500,7.5,0,0,10,2027-12-31,Snacks & Biscuits - FarmFresh (Pack),Yes
+JEILO-077,6151000374999,Roasted Groundnut Bottle 250g,Snacks & Biscuits,FarmFresh,Bottle,950,1250,7.5,2.5,89,10,2028-02-28,Snacks & Biscuits - FarmFresh (Bottle),Yes
+JEILO-078,6151000379864,Cadbury Dairy Milk 45g,Snacks & Biscuits,Cadbury,Bar,900,1200,7.5,0,96,10,2028-05-15,Snacks & Biscuits - Cadbury (Bar),Yes
+JEILO-079,6151000384738,Snickers Bar 50g,Snacks & Biscuits,Mars,Bar,950,1250,7.5,0,103,10,2028-09-30,Snacks & Biscuits - Mars (Bar),Yes
+JEILO-080,6151000389603,Mentos Mint Roll,Snacks & Biscuits,Mentos,Roll,280,380,7.5,5,110,10,2027-04-15,Snacks & Biscuits - Mentos (Roll),Yes
+JEILO-081,6151000394478,TomTom Menthol Candy Pack,Snacks & Biscuits,Cadbury,Pack,850,1100,7.5,0,4,12,2027-06-30,Snacks & Biscuits - Cadbury (Pack),Yes
+JEILO-082,6151000399343,Buttermint Candy Pack,Snacks & Biscuits,Cadbury,Pack,850,1100,7.5,0,29,10,2027-08-20,Snacks & Biscuits - Cadbury (Pack),Yes
+JEILO-083,6151000404214,Gala Beef Sausage Roll,Snacks & Biscuits,Gala,Piece,200,280,7.5,0,36,10,2027-10-12,Snacks & Biscuits - Gala (Piece),Yes
+JEILO-084,6151000409080,Rite Bigi Sausage Roll,Snacks & Biscuits,Rite,Piece,200,280,7.5,2.5,43,10,2026-12-03,Snacks & Biscuits - Rite (Piece),Yes
+JEILO-085,6151000413957,Shortbread Biscuits Box 300g,Snacks & Biscuits,McVities,Box,2200,2800,7.5,5,50,10,2028-02-28,Snacks & Biscuits - McVities (Box),Yes
+JEILO-086,6151000418822,Devon Kings Vegetable Oil 1L,Cooking & Oils,Devon Kings,Bottle,2900,3550,0,0,57,10,2028-05-15,Cooking & Oils - Devon Kings (Bottle),Yes
+JEILO-087,6151000423697,Devon Kings Vegetable Oil 2L,Cooking & Oils,Devon Kings,Bottle,5700,6800,0,0,64,10,2028-09-30,Cooking & Oils - Devon Kings (Bottle),Yes
+JEILO-088,6151000428562,Devon Kings Vegetable Oil 3L,Cooking & Oils,Devon Kings,Litre,8400,9900,0,7.5,71,10,2027-04-15,Cooking & Oils - Devon Kings (Litre),Yes
+JEILO-089,6151000433436,Power Oil Sachet 75ml,Cooking & Oils,Power Oil,Sachet,220,300,0,0,78,10,2027-06-30,Cooking & Oils - Power Oil (Sachet),Yes
+JEILO-090,6151000438301,Power Oil Bottle 750ml,Cooking & Oils,Power Oil,Bottle,2250,2750,0,5,3,12,2027-08-20,Cooking & Oils - Power Oil (Bottle),Yes
+JEILO-091,6151000443176,Power Oil Bottle 1.4L,Cooking & Oils,Power Oil,Bottle,4100,4950,0,2.5,92,10,2027-10-12,Cooking & Oils - Power Oil (Bottle),Yes
+JEILO-092,6151000448041,Mamador Cooking Oil 1L,Cooking & Oils,Mamador,Bottle,3000,3650,0,0,99,10,2027-12-31,Cooking & Oils - Mamador (Bottle),Yes
+JEILO-093,6151000452918,Mamador Cooking Oil 2.5L,Cooking & Oils,Mamador,Bottle,7300,8700,0,0,106,10,2028-02-28,Cooking & Oils - Mamador (Bottle),Yes
+JEILO-094,6151000457784,Golden Terra Soya Oil 1L,Cooking & Oils,Golden Terra,Bottle,2850,3450,0,0,113,10,2028-05-15,Cooking & Oils - Golden Terra (Bottle),Yes
+JEILO-095,6151000462658,Pure Red Palm Oil 1L,Cooking & Oils,Mamador,Bottle,1950,2500,0,5,0,10,2028-09-30,Cooking & Oils - Mamador (Bottle),Yes
+JEILO-096,6151000467523,Pure Red Palm Oil 2L,Cooking & Oils,Mamador,Bottle,3800,4700,0,0,32,10,2027-04-15,Cooking & Oils - Mamador (Bottle),Yes
+JEILO-097,6151000472398,Heinz Tomato Ketchup 570g,Cooking & Oils,Heinz,Bottle,2600,3250,0,0,39,10,2027-06-30,Cooking & Oils - Heinz (Bottle),Yes
+JEILO-098,6151000477263,Ducros Curry Powder 50g,Cooking & Oils,Ducros,Sachet,450,600,0,2.5,46,10,2027-01-12,Cooking & Oils - Ducros (Sachet),Yes
+JEILO-099,6151000482137,Ducros Dried Thyme 50g,Cooking & Oils,Ducros,Sachet,450,600,0,7.5,7,12,2027-10-12,Cooking & Oils - Ducros (Sachet),Yes
+JEILO-100,6151000487002,All-Purpose Seasoning Jar 150g,Cooking & Oils,Knorr,Jar,850,1100,0,5,60,10,2027-12-31,Cooking & Oils - Knorr (Jar),Yes
+JEILO-101,6151000491870,White Vinegar Bottle 750ml,Cooking & Oils,Heinz,Bottle,900,1200,0,0,67,10,2028-02-28,Cooking & Oils - Heinz (Bottle),Yes
+JEILO-102,6151000496745,Soy Sauce Dark 500ml,Cooking & Oils,Heinz,Bottle,1450,1850,0,0,74,10,2028-05-15,Cooking & Oils - Heinz (Bottle),Yes
+JEILO-103,6151000501616,Sesame Cooking Oil 250ml,Cooking & Oils,Golden Terra,Bottle,2400,3000,0,0,81,10,2028-09-30,Cooking & Oils - Golden Terra (Bottle),Yes
+JEILO-104,6151000506482,Gino Curry Sachet 10g,Cooking & Oils,Gino,Sachet,80,120,0,0,88,10,2027-04-15,Cooking & Oils - Gino (Sachet),Yes
+JEILO-105,6151000511356,Tiger Garlic Powder 60g,Cooking & Oils,Tiger,Jar,650,850,0,5,95,10,2027-06-30,Cooking & Oils - Tiger (Jar),Yes
+JEILO-106,6151000516221,Dettol Cool Soap 110g,Personal Care,Dettol,Bar,650,850,7.5,0,102,10,2027-08-20,Personal Care - Dettol (Bar),Yes
+JEILO-107,6151000521096,Dettol Original Soap 110g,Personal Care,Dettol,Bar,650,850,7.5,0,109,10,2027-10-12,Personal Care - Dettol (Bar),Yes
+JEILO-108,6151000525964,Premier Cool Soap 110g,Personal Care,Premier,Bar,420,550,7.5,0,6,12,2027-12-31,Personal Care - Premier (Bar),Yes
+JEILO-109,6151000530838,Dove Beauty Bar 100g,Personal Care,Dove,Bar,1350,1750,7.5,0,28,10,2028-02-28,Personal Care - Dove (Bar),Yes
+JEILO-110,6151000535703,Lux Soft Touch Soap 110g,Personal Care,Lux,Bar,480,620,7.5,5,35,10,2028-05-15,Personal Care - Lux (Bar),Yes
+JEILO-111,6151000540578,Nivea Radiant Lotion 400ml,Personal Care,Nivea,Bottle,4800,5900,7.5,0,42,10,2028-09-30,Personal Care - Nivea (Bottle),Yes
+JEILO-112,6151000545443,Nivea Cocoa Butter 400ml,Personal Care,Nivea,Bottle,4900,6000,7.5,2.5,49,10,2026-12-09,Personal Care - Nivea (Bottle),Yes
+JEILO-113,6151000550317,Nivea Roll-On Black & White 50ml,Personal Care,Nivea,Bottle,2300,2900,7.5,0,56,10,2027-06-30,Personal Care - Nivea (Bottle),Yes
+JEILO-114,6151000555183,Rexona Men Spray 150ml,Personal Care,Rexona,Can,3100,3850,7.5,0,0,10,2027-08-20,Personal Care - Rexona (Can),Yes
+JEILO-115,6151000560057,Vaseline Petroleum Jelly 250ml,Personal Care,Vaseline,Jar,2200,2800,7.5,5,70,10,2027-10-12,Personal Care - Vaseline (Jar),Yes
+JEILO-116,6151000564925,Colgate Total Toothpaste 140g,Personal Care,Colgate,Box,1350,1750,7.5,0,77,10,2027-12-31,Personal Care - Colgate (Box),Yes
+JEILO-117,6151000569791,Close-Up Deep Action 140g,Personal Care,Close-Up,Box,1100,1450,7.5,0,5,12,2028-02-28,Personal Care - Close-Up (Box),Yes
+JEILO-118,6151000574665,Oral-B Pro-Health Toothbrush,Personal Care,Oral-B,Piece,1200,1550,7.5,0,91,10,2028-05-15,Personal Care - Oral-B (Piece),Yes
+JEILO-119,6151000579530,Always Ultra Pads 8s,Personal Care,Always,Pack,1350,1750,7.5,2.5,98,10,2028-09-30,Personal Care - Always (Pack),Yes
+JEILO-120,6151000584404,Gillette Blue II Razor Pack,Personal Care,Gillette,Pack,1650,2100,7.5,5,105,10,2027-04-15,Personal Care - Gillette (Pack),Yes
+JEILO-121,6151000589270,Head & Shoulders Shampoo 400ml,Personal Care,Head & Shoulders,Bottle,4600,5700,7.5,7.5,112,10,2027-06-30,Personal Care - Head & Shoulders (Bottle),Yes
+JEILO-122,6151000594144,Soulmate Hair Cream 150g,Personal Care,Soulmate,Jar,1150,1500,7.5,0,119,10,2027-08-20,Personal Care - Soulmate (Jar),Yes
+JEILO-123,6151000599019,Gentle Baby Wipe 80s,Personal Care,Huggies,Pack,1400,1800,7.5,0,31,10,2027-10-12,Personal Care - Huggies (Pack),Yes
+JEILO-124,6151000603884,Hand Sanitizer Gel 250ml,Personal Care,Dettol,Bottle,1250,1650,7.5,0,38,10,2027-12-31,Personal Care - Dettol (Bottle),Yes
+JEILO-125,6151000608759,Listerine Mouthwash 250ml,Personal Care,Listerine,Bottle,2900,3600,7.5,5,45,10,2028-02-28,Personal Care - Listerine (Bottle),Yes
+JEILO-126,6151000613623,Ariel Detergent 180g,Household & Cleaning,Ariel,Sachet,550,720,7.5,2.5,4,12,,Household & Cleaning - Ariel (Sachet),Yes
+JEILO-127,6151000618499,Ariel Detergent 900g,Household & Cleaning,Ariel,Sachet,2850,3500,7.5,0,59,10,,Household & Cleaning - Ariel (Sachet),Yes
+JEILO-128,6151000623363,Omo Fast Action 900g,Household & Cleaning,Omo,Sachet,2700,3350,7.5,0,66,10,,Household & Cleaning - Omo (Sachet),Yes
+JEILO-129,6151000628238,Good Mama Detergent 400g,Household & Cleaning,Good Mama,Sachet,950,1250,7.5,0,73,10,,Household & Cleaning - Good Mama (Sachet),Yes
+JEILO-130,6151000633102,Sunlight 2-in-1 Detergent 400g,Household & Cleaning,Sunlight,Sachet,1100,1400,7.5,5,80,10,,Household & Cleaning - Sunlight (Sachet),Yes
+JEILO-131,6151000637971,Hypo Bleach Sachet 40ml,Household & Cleaning,Hypo,Sachet,70,100,7.5,0,87,10,,Household & Cleaning - Hypo (Sachet),Yes
+JEILO-132,6151000642845,Hypo Bleach Bottle 1L,Household & Cleaning,Hypo,Bottle,1050,1350,7.5,7.5,94,10,,Household & Cleaning - Hypo (Bottle),Yes
+JEILO-133,6151000647710,Morning Fresh Dish Wash 450ml,Household & Cleaning,Morning Fresh,Bottle,1350,1750,7.5,2.5,0,10,,Household & Cleaning - Morning Fresh (Bottle),Yes
+JEILO-134,6151000652585,Morning Fresh Lemon 700ml,Household & Cleaning,Morning Fresh,Bottle,1950,2450,7.5,0,108,10,,Household & Cleaning - Morning Fresh (Bottle),Yes
+JEILO-135,6151000657450,Harpic Toilet Cleaner 450ml,Household & Cleaning,Harpic,Bottle,1750,2200,7.5,5,3,12,,Household & Cleaning - Harpic (Bottle),Yes
+JEILO-136,6151000662324,Dettol Disinfectant Liquid 500ml,Household & Cleaning,Dettol,Bottle,2850,3550,7.5,0,27,10,,Household & Cleaning - Dettol (Bottle),Yes
+JEILO-137,6151000667190,Jik Bleach Regular 750ml,Household & Cleaning,Jik,Bottle,1400,1800,7.5,0,34,10,,Household & Cleaning - Jik (Bottle),Yes
+JEILO-138,6151000672064,Raid Insecticide Spray 300ml,Household & Cleaning,Raid,Can,2400,3000,7.5,0,41,10,,Household & Cleaning - Raid (Can),Yes
+JEILO-139,6151000676932,Mortein Multi-Insect 300ml,Household & Cleaning,Mortein,Can,2350,2950,7.5,0,48,10,,Household & Cleaning - Mortein (Can),Yes
+JEILO-140,6151000681806,Air Wick Room Spray 300ml,Household & Cleaning,Air Wick,Can,2100,2650,7.5,5,55,10,,Household & Cleaning - Air Wick (Can),Yes
+JEILO-141,6151000686672,Rose Toilet Tissue 1 Roll,Household & Cleaning,Rose,Roll,280,380,7.5,0,62,10,,Household & Cleaning - Rose (Roll),Yes
+JEILO-142,6151000691546,Rose Toilet Tissue 12-Pack,Household & Cleaning,Rose,Pack,3200,3950,7.5,0,69,10,,Household & Cleaning - Rose (Pack),Yes
+JEILO-143,6151000696411,Kitchen Paper Towel 2-Pack,Household & Cleaning,Rose,Pack,1450,1850,7.5,7.5,76,10,,Household & Cleaning - Rose (Pack),Yes
+JEILO-144,6151000701283,Heavy Duty Refuse Bags 20s,Household & Cleaning,Good Mama,Roll,1100,1450,7.5,0,7,12,,Household & Cleaning - Good Mama (Roll),Yes
+JEILO-145,6151000706158,Scouring Sponge 3-Pack,Household & Cleaning,Morning Fresh,Pack,600,850,7.5,5,90,10,,Household & Cleaning - Morning Fresh (Pack),Yes
+JEILO-146,6151000711022,Molfix Diapers Size 3 (44s),Baby & Health,Molfix,Pack,6900,8200,0,0,97,10,2027-08-20,Baby & Health - Molfix (Pack),Yes
+JEILO-147,6151000715891,Molfix Diapers Size 4 (40s),Baby & Health,Molfix,Pack,7200,8500,0,2.5,104,10,2027-10-12,Baby & Health - Molfix (Pack),Yes
+JEILO-148,6151000720765,Pampers Baby Dry Size 4 (38s),Baby & Health,Pampers,Pack,8900,10500,0,0,111,10,2027-12-31,Baby & Health - Pampers (Pack),Yes
+JEILO-149,6151000725630,Huggies Pure Wipes 56s,Baby & Health,Huggies,Pack,1500,1950,0,0,118,10,2028-02-28,Baby & Health - Huggies (Pack),Yes
+JEILO-150,6151000730504,Cerelac Maize & Milk 400g,Baby & Health,Nestle,Can,3600,4400,0,5,30,10,2028-05-15,Baby & Health - Nestle (Can),Yes
+JEILO-151,6151000735370,Cerelac Wheat & Honey 400g,Baby & Health,Nestle,Can,3700,4500,0,0,37,10,2028-09-30,Baby & Health - Nestle (Can),Yes
+JEILO-152,6151000740244,SMA Gold Stage 1 400g,Baby & Health,SMA,Can,9500,11200,0,0,0,10,2027-04-15,Baby & Health - SMA (Can),Yes
+JEILO-153,6151000745119,NAN Optipro 1 400g,Baby & Health,Nestle,Can,9800,11500,0,0,6,12,2027-06-30,Baby & Health - Nestle (Can),Yes
+JEILO-154,6151000749988,Pears Baby Oil 200ml,Baby & Health,Pears,Bottle,1950,2450,0,2.5,58,10,2026-12-25,Baby & Health - Pears (Bottle),Yes
+JEILO-155,6151000754852,Pears Baby Powder 200g,Baby & Health,Pears,Bottle,1650,2100,0,5,65,10,2027-10-12,Baby & Health - Pears (Bottle),Yes
+JEILO-156,6151000759727,Panadol Extra 10 Tablets,Baby & Health,Panadol,Pack,650,850,0,0,72,10,2027-12-31,Baby & Health - Panadol (Pack),Yes
+JEILO-157,6151000764592,Emzor Paracetamol 12s,Baby & Health,Emzor,Pack,220,320,0,0,79,10,2028-02-28,Baby & Health - Emzor (Pack),Yes
+JEILO-158,6151000769467,Emzor Vitamin C 100s Bottle,Baby & Health,Emzor,Bottle,1150,1500,0,0,86,10,2028-05-15,Baby & Health - Emzor (Bottle),Yes
+JEILO-159,6151000774331,ORS Rehydration Sachet Pack,Baby & Health,Emzor,Pack,750,1000,0,0,93,10,2028-09-30,Baby & Health - Emzor (Pack),Yes
+JEILO-160,6151000779206,Robb Menthol Balm 25g,Baby & Health,Robb,Jar,600,800,0,5,100,10,2027-04-15,Baby & Health - Robb (Jar),Yes
+JEILO-161,6151000784071,Plaster Adhesive Strip Box 20s,Baby & Health,Emzor,Box,550,750,0,2.5,107,10,2027-06-30,Baby & Health - Emzor (Box),Yes
+JEILO-162,6151000788949,Cotton Wool Roll 100g,Baby & Health,Emzor,Roll,750,1000,0,0,5,12,2027-08-20,Baby & Health - Emzor (Roll),Yes
+JEILO-163,6151000793813,Methylated Spirit 100ml,Baby & Health,Emzor,Bottle,650,900,0,0,26,10,2027-10-12,Baby & Health - Emzor (Bottle),Yes
+JEILO-164,6151000798689,Hydrogen Peroxide 100ml,Baby & Health,Emzor,Bottle,550,750,0,0,33,10,2027-12-31,Baby & Health - Emzor (Bottle),Yes
+JEILO-165,6151000803550,Digital Clinical Thermometer,Baby & Health,Emzor,Piece,2800,3600,0,5,40,10,2028-02-28,Baby & Health - Emzor (Piece),Yes
+JEILO-166,6151000808425,Sliced Family Bread Large,Frozen & Bakery,FreshBake,Piece,1400,1750,0,0,47,10,2028-05-15,Frozen & Bakery - FreshBake (Piece),Yes
+JEILO-167,6151000813290,Wheat Sliced Loaf 650g,Frozen & Bakery,FreshBake,Piece,1650,2050,0,0,54,10,2028-09-30,Frozen & Bakery - FreshBake (Piece),Yes
+JEILO-168,6151000818165,Coconut Bread Loaf,Frozen & Bakery,FreshBake,Piece,1500,1900,0,2.5,61,10,2027-01-02,Frozen & Bakery - FreshBake (Piece),Yes
+JEILO-169,6151000823039,Butter Croissant 4-Pack,Frozen & Bakery,FreshBake,Pack,1800,2300,0,0,68,10,2027-06-30,Frozen & Bakery - FreshBake (Pack),Yes
+JEILO-170,6151000827907,Beef Meat Pie Fresh,Frozen & Bakery,Tantalizers,Piece,650,900,0,5,75,10,2027-08-20,Frozen & Bakery - Tantalizers (Piece),Yes
+JEILO-171,6151000832772,Chicken Pie Fresh,Frozen & Bakery,Tantalizers,Piece,700,950,0,0,0,10,2027-10-12,Frozen & Bakery - Tantalizers (Piece),Yes
+JEILO-172,6151000837647,Frozen Whole Chicken 1.5kg,Frozen & Bakery,FarmFresh,Piece,6200,7400,0,0,89,10,2027-12-31,Frozen & Bakery - FarmFresh (Piece),Yes
+JEILO-173,6151000842511,Frozen Chicken Wings 1kg,Frozen & Bakery,FarmFresh,Pack,4200,5100,0,0,96,10,2028-02-28,Frozen & Bakery - FarmFresh (Pack),Yes
+JEILO-174,6151000847387,Frozen Titus Mackerel 1kg,Frozen & Bakery,FarmFresh,Pack,4600,5500,0,0,103,10,2028-05-15,Frozen & Bakery - FarmFresh (Pack),Yes
+JEILO-175,6151000852251,Frozen Sweet Corn 500g,Frozen & Bakery,FarmFresh,Pack,1450,1850,0,5,110,10,2028-09-30,Frozen & Bakery - FarmFresh (Pack),Yes
+JEILO-176,6151000857126,Vanilla Ice Cream Tub 500ml,Frozen & Bakery,FanIce,Jar,2400,3100,0,7.5,117,10,2027-04-15,Frozen & Bakery - FanIce (Jar),Yes
+JEILO-177,6151000861994,Chocolate Ice Cream Tub 500ml,Frozen & Bakery,FanIce,Jar,2500,3200,0,0,29,10,2027-06-30,Frozen & Bakery - FanIce (Jar),Yes
+JEILO-178,6151000866869,Fresh Farm Eggs Crate (30s),Frozen & Bakery,FarmFresh,Box,4900,5800,0,0,36,10,2027-08-20,Frozen & Bakery - FarmFresh (Box),Yes
+JEILO-179,6151000871733,Fresh Farm Eggs Half-Crate (15s),Frozen & Bakery,FarmFresh,Box,2550,3050,0,0,43,10,2027-10-12,Frozen & Bakery - FarmFresh (Box),Yes
+JEILO-180,6151000876608,Unsalted Cooking Butter 250g,Frozen & Bakery,Blue Band,Pack,2800,3500,0,5,3,12,2027-12-31,Frozen & Bakery - Blue Band (Pack),Yes
+JEILO-181,6151000881473,Duracell AA Batteries 4-Pack,Electronics & Stationery,Duracell,Pack,2400,3100,7.5,0,57,10,,Electronics & Stationery - Duracell (Pack),Yes
+JEILO-182,6151000886348,Duracell AAA Batteries 4-Pack,Electronics & Stationery,Duracell,Pack,2400,3100,7.5,2.5,64,10,,Electronics & Stationery - Duracell (Pack),Yes
+JEILO-183,6151000891212,Energizer 9V Battery,Electronics & Stationery,Energizer,Piece,2600,3300,7.5,0,71,10,,Electronics & Stationery - Energizer (Piece),Yes
+JEILO-184,6151000896088,Oraimo USB-C Fast Cable 1m,Electronics & Stationery,Oraimo,Piece,2200,2900,7.5,0,78,10,,Electronics & Stationery - Oraimo (Piece),Yes
+JEILO-185,6151000900952,Oraimo 20W Wall Charger,Electronics & Stationery,Oraimo,Piece,5500,6900,7.5,5,85,10,,Electronics & Stationery - Oraimo (Piece),Yes
+JEILO-186,6151000905827,Oraimo 10000mAh Power Bank,Electronics & Stationery,Oraimo,Piece,13500,16500,7.5,0,92,10,,Electronics & Stationery - Oraimo (Piece),Yes
+JEILO-187,6151000910692,SanDisk 32GB USB Flash Drive,Electronics & Stationery,SanDisk,Piece,4800,6000,7.5,7.5,99,10,,Electronics & Stationery - SanDisk (Piece),Yes
+JEILO-188,6151000915567,SanDisk 64GB MicroSD Card,Electronics & Stationery,SanDisk,Piece,6500,8200,7.5,0,106,10,,Electronics & Stationery - SanDisk (Piece),Yes
+JEILO-189,6151000920431,LED Rechargeable Bulb 12W,Electronics & Stationery,Oraimo,Piece,2600,3400,7.5,2.5,7,12,,Electronics & Stationery - Oraimo (Piece),Yes
+JEILO-190,6151000925306,4-Way Extension Socket 3m,Electronics & Stationery,Oraimo,Piece,4900,6200,7.5,5,0,10,,Electronics & Stationery - Oraimo (Piece),Yes
+JEILO-191,6151000930171,Bic Cristal Blue Pen 10-Pack,Electronics & Stationery,Bic,Pack,1450,1900,7.5,0,32,10,,Electronics & Stationery - Bic (Pack),Yes
+JEILO-192,6151000935046,A4 Exercise Book 80 Leaves,Electronics & Stationery,Bic,Piece,550,750,7.5,0,39,10,,Electronics & Stationery - Bic (Piece),Yes
+JEILO-193,6151000939914,Hardcover Ledger Notebook,Electronics & Stationery,Bic,Piece,1900,2500,7.5,0,46,10,,Electronics & Stationery - Bic (Piece),Yes
+JEILO-194,6151000944789,Clear Packaging Tape 48mm,Electronics & Stationery,Bic,Roll,750,1000,7.5,0,53,10,,Electronics & Stationery - Bic (Roll),Yes
+JEILO-195,6151000949654,Super Glue 3g Tube Pack,Electronics & Stationery,Bic,Pack,450,650,7.5,5,60,10,,Electronics & Stationery - Bic (Pack),Yes
+JEILO-196,6151000954528,Padlock Heavy Brass 50mm,Electronics & Stationery,Oraimo,Piece,3200,4100,7.5,2.5,67,10,,Electronics & Stationery - Oraimo (Piece),Yes
+JEILO-197,6151000959394,Casio Pocket Calculator,Electronics & Stationery,Casio,Piece,4200,5400,7.5,0,74,10,,Electronics & Stationery - Casio (Piece),Yes
+JEILO-198,6151000964268,Permanent Marker Black,Electronics & Stationery,Bic,Piece,380,550,7.5,7.5,6,12,,Electronics & Stationery - Bic (Piece),No
+JEILO-199,6151000969133,A4 Printing Paper Ream 500s,Electronics & Stationery,Bic,Box,6800,8200,7.5,0,88,10,,Electronics & Stationery - Bic (Box),No
+JEILO-200,6151000974007,Thermal Receipt Roll 58mm 5pk,Electronics & Stationery,Casio,Pack,2200,2900,7.5,5,95,10,,Electronics & Stationery - Casio (Pack),Yes
