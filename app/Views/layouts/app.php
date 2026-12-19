@@ -59,10 +59,12 @@ $posLayout = !empty($posLayout);
         <?php endif; ?>
 
         <div class="user-menu">
+            <?php if ($posLayout): ?>
             <button type="button" id="copilotTopBtn" class="btn btn-sm copilot-top-btn" title="Open Jeilo AI Copilot (Alt+K)">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path></svg>
                 <span class="copilot-top-label">Copilot</span>
             </button>
+            <?php endif; ?>
             <a class="user-chip" href="<?= e(url('/profile')) ?>" title="Account settings">
                 <span class="user-avatar"><?= e(strtoupper(substr((string) ($user['name'] ?? 'U'), 0, 1))) ?></span>
                 <span class="user-meta">
